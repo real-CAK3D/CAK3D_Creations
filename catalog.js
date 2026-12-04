@@ -57,7 +57,7 @@
     { name: 'Shelf & Stock', k: 'KITCHEN · INVENTORY', pf: ['web', 'android'], th: { a: '#c9a24a', b: '#8a5a35' }, motif: 'kitchen',
       desc: 'Your whole kitchen in your pocket — every cabinet, the fridge and the garage, a smart shopping list, meal planning, and recipes from what you already have.',
       use: 'Log what you own once, then shop, cook and plan from it. "What can I make tonight?" is answered from the shelves you actually have.',
-      feats: ['<b>Room-by-room inventory</b> — cabinets, fridge, freezer and garage laid out like your real kitchen', '<b>Smart shopping list</b> that knows what you are low on', '<b>Meal planning</b> and recipes built from what is already in stock', '<b>Phone or browser</b> — same data on either'],
+      feats: ['<b>Room-by-room inventory</b> — cabinets, fridge, freezer and garage laid out like your real kitchen', '<b>Tote, your talking helper</b> — “ate 2 eggs, need bread” and it is done, with undo', '<b>Smart shopping list</b> that learns how fast things go', '<b>Two-week meal plans</b> and step-by-step cooking read out loud', '<b>Recipes from the web</b> or from what is already in stock', '<b>Phone or browser</b> — same data on either'],
       links: [{ t: 'Open', u: 'https://shelfandstock.vercel.app', go: 1 }, { t: 'APK', u: R + 'ShelfandStock/releases/latest', apk: 1 }, { t: 'Source', u: R + 'ShelfandStock' }] },
 
     { name: 'Home Inventory', k: 'FAMILY · STORAGE', pf: ['web', 'android'], th: { a: '#4f9dff', b: '#b98a5a' }, motif: 'kitchen',
