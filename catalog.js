@@ -31,7 +31,7 @@
 
   const CATMAP = {
     'Flocked Up': 'rf', 'Flying Flocks': 'rf', 'What the Flock!': 'rf', 'MaurCAK3D': 'rf', 'Spac3-Gh0st': 'rf', 'Hu-Motian': 'rf', 'CAK3Dvision': 'rf',
-    'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools',
+    'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-You-Lure': 'tools',
     'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play',
     'Foldman': 'media', 'Classipod': 'media', 'NostalgiaVue': 'media', 'The Corner Chronicle': 'media',
     'Platform of Things': 'world', 'Tiny Truck': 'world', '3D PC': 'world', 'NeuroLab': 'world',
@@ -133,6 +133,13 @@
       use: 'Clock on to a job, clock off when it is done, and the app tallies your day — built for a mechanic\'s shift, not an office timesheet.',
       feats: ['<b>Per-job timers</b> you start and stop on the phone', '<b>Daily tally</b> of hours and jobs', '<b>Shift tracking</b> for the shop', '<b>Phone-first</b>, works in the browser too'],
       links: [{ t: 'APK', u: R + 'Torque-Timer/releases/latest', go: 1, apk: 1 }, { t: 'Source', u: R + 'Torque-Timer' }] },
+
+    { name: 'Cell-You-Lure', k: 'REMOTE · SCREEN SHARE', pf: ['android'], th: { a: '#2fbf71', b: '#2d5bd7' }, motif: 'tech',
+      desc: 'See and control your other Android phones from one phone — a floating bubble on your main phone opens a live view of any linked phone, and you can tap, swipe and type on it.',
+      use: 'Make one phone the Primary and link the others with a one-time code. From then on, tap the floating bubble, pick a phone, and you are looking at its screen — on the same Wi-Fi, over Tailscale, or across mobile data.',
+      feats: ['<b>Floating widget</b> over any app — drag it, open it, or hide it until you need it', '<b>Pick which phone</b> to view when you have several linked', '<b>Remote control</b> — tap, swipe, type, Back, Home and Recents on the other phone', '<b>One-time pairing codes</b>, with every link end-to-end encrypted', '<b>Works anywhere</b> — same Wi-Fi, Tailscale or mobile data, and picks the fastest route itself'],
+      long: 'Cell-You-Lure links a set of Android phones to one Primary. Each Secondary pairs once with a six-character code that works a single time, and after that the Primary can open a live view of its screen from a floating bubble and control it with taps, swipes, keys and typing. Sharing is always visible on the shared phone and can be switched off there at any time; Android asks for a "Start now" tap the first time sharing is turned on. The video goes directly between the phones whenever it can, over the local network, Tailscale or the internet.',
+      links: [{ t: 'Download APK', u: R + 'Cell-u-Lure/releases/latest', go: 1, apk: 1 }, { t: 'Source', u: R + 'Cell-u-Lure' }] },
 
     { name: 'Platform of Things', k: '3D · PORTFOLIO', pf: ['web'], th: { a: '#8fbf6a', b: '#e9b949' }, motif: 'mc',
       desc: "A first-person 3D portfolio world — walk through CAK3D's bots, servers, apps, the garage and the trail, each its own little place.",
