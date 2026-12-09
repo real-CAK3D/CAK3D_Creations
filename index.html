@@ -145,6 +145,39 @@
   .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
   .foot a:hover{color:var(--cyan)}
 
+  /* card skins — a build with `skin` in catalog.js gets its own card style.
+     chat (ZeeT): night-purple panel, purple→pink edge, a typing bubble and a voice reply */
+  .card.skin-chat{position:relative;overflow:hidden;border:1px solid transparent;
+    background:linear-gradient(160deg,#1d1640,#120d24) padding-box,linear-gradient(135deg,#8b5cf6,#ec4899) border-box}
+  .card.skin-chat::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+    radial-gradient(220px 120px at 100% 0%,rgba(236,72,153,.20),transparent 70%),
+    radial-gradient(240px 150px at 0% 100%,rgba(139,92,246,.22),transparent 70%)}
+  .card.skin-chat>*{position:relative}
+  .card.skin-chat:hover{border-color:transparent;box-shadow:0 12px 34px rgba(139,92,246,.30)}
+  .card.skin-chat h3{padding-right:70px}
+  .card.skin-chat h3 .k{color:#f9a8d4}
+  .card.skin-chat h3 .nm{background:linear-gradient(90deg,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .card.skin-chat .desc{color:#b9b0e0}
+  .card.skin-chat:hover .more{color:#f9a8d4}
+  .card .skin-ic{position:absolute;top:16px;right:14px;width:62px;height:50px;pointer-events:none}
+  .skin-ic .cb{position:absolute;display:flex;align-items:center;justify-content:center;gap:4px}
+  .skin-ic .cb.a{top:0;right:0;padding:8px 10px;border-radius:14px 14px 4px 14px;
+    background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 4px 14px rgba(236,72,153,.35)}
+  .skin-ic .cb.a i{width:6px;height:6px;border-radius:50%;background:#fff;animation:zt-typ 1.2s infinite ease-in-out}
+  .skin-ic .cb.a i:nth-child(2){animation-delay:.15s}.skin-ic .cb.a i:nth-child(3){animation-delay:.3s}
+  .skin-ic .cb.b{bottom:0;left:0;height:20px;padding:0 8px;gap:2px;border-radius:12px 12px 12px 4px;
+    background:rgba(196,181,253,.16);border:1px solid rgba(196,181,253,.3)}
+  .skin-ic .cb.b b{width:3px;height:10px;border-radius:2px;background:#c4b5fd;animation:zt-wav .9s infinite ease-in-out}
+  .skin-ic .cb.b b:nth-child(2){animation-delay:.12s}.skin-ic .cb.b b:nth-child(3){animation-delay:.24s}.skin-ic .cb.b b:nth-child(4){animation-delay:.36s}
+  @keyframes zt-typ{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-4px);opacity:1}}
+  @keyframes zt-wav{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+  @media (prefers-reduced-motion:reduce){.skin-ic i,.skin-ic b{animation:none!important}}
+  .modal.skin-chat{border-color:rgba(236,72,153,.35);background:linear-gradient(180deg,#1d1640,#120d24)}
+  .modal.skin-chat::before{background:
+    radial-gradient(520px 200px at 10% -10%,rgba(139,92,246,.22),transparent 60%),
+    radial-gradient(460px 200px at 96% 0%,rgba(236,72,153,.18),transparent 60%)}
+  .modal.skin-chat .mk{color:#f9a8d4}
+
   /* clickable cards + "details" hint */
   .card{cursor:pointer}
   .card .more{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:8px;opacity:0;transition:.15s}
@@ -366,10 +399,15 @@
   const pill=k=>{const m=PF[k];return `<span class="pf" style="color:${m.c};border-color:${m.c}55"><i style="background:${m.c}"></i>${m.l}</span>`};
   // Cards and the quick-view popup carry no download/open buttons: every build's
   // downloads, installs and flashing live on its full app page (app.html).
+  // Decoration markup for builds that carry a `skin` (styles: "card skins" above).
+  const SKIN={
+    chat:'<span class="skin-ic" aria-hidden="true"><span class="cb a"><i></i><i></i><i></i></span><span class="cb b"><b></b><b></b><b></b><b></b></span></span>',
+  };
   document.getElementById('grid').innerHTML=PROJECTS.map((p,i)=>{
     const pfs=p.pf.map(pill).join('');
     const wip=p.wip?'<span class="wipb">⚒ WORK IN PROGRESS</span>':'';
-    return `<div class="card${p.wip?' wip':''}" data-i="${i}" data-cat="${p.cat}" tabindex="0" role="button" aria-label="Details for ${esc(p.name)}">${wip}<h3><span class="k">${esc(p.k)}</span>${esc(p.name)}</h3><div class="pfs">${pfs}</div><p class="desc">${esc(p.desc)}</p><div class="more">▸ tap for details</div></div>`;
+    const sk=SKIN[p.skin]?' skin-'+p.skin:'';
+    return `<div class="card${p.wip?' wip':''}${sk}" data-i="${i}" data-cat="${p.cat}" tabindex="0" role="button" aria-label="Details for ${esc(p.name)}">${sk?SKIN[p.skin]:''}${wip}<h3><span class="k">${esc(p.k)}</span><span class="nm">${esc(p.name)}</span></h3><div class="pfs">${pfs}</div><p class="desc">${esc(p.desc)}</p><div class="more">▸ tap for details</div></div>`;
   }).join('');
   document.getElementById('legend').innerHTML='<span>Runs on:</span> '+Object.keys(PF).map(pill).join('')
     +' <span>· Web runs in any phone or desktop browser, iPhone included.</span>';
@@ -395,6 +433,7 @@
   function openModal(p){
     const pfs=p.pf.map(pill).join('');
     const feats=(p.feats||[]).map(f=>`<li>${f}</li>`).join('');
+    document.querySelector('.modal').className='modal'+(SKIN[p.skin]?' skin-'+p.skin:'');
     mbody.innerHTML=
       (p.wip?'<span class="wipb">⚒ WORK IN PROGRESS</span>':'')+
       `<div class="mk">${esc(p.k)}</div>`+
