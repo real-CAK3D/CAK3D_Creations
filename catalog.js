@@ -32,7 +32,7 @@
   const CATMAP = {
     'Flocked Up': 'rf', 'Flying Flocks': 'rf', 'What the Flock!': 'rf', 'MaurCAK3D': 'rf', 'Spac3-Gh0st': 'rf', 'Hu-Motian': 'rf', 'CAK3Dvision': 'rf',
     'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools',
-    'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play',
+    'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play', 'ZeeT Chat': 'play',
     'Foldman': 'media', 'Classipod': 'media', 'NostalgiaVue': 'media', 'The Corner Chronicle': 'media',
     'Platform of Things': 'world', 'Tiny Truck': 'world', '3D PC': 'world', 'NeuroLab': 'world',
     'CAK3D-Creations Shop': 'tools', 'Onstell': 'tools', 'CAK3DBot': 'tools', 'Inventory App': 'tools',
@@ -184,6 +184,14 @@
       feats: ['<b>All 1025 Pokémon</b> (Gen 1–9) in the dex and in the wild', '<b>Real map</b> with spawns and stops — walk within 80 m to catch', '<b>AR camera</b> that places Pokémon at their real compass bearing', '<b>TamaPoke pet mode</b> — feed, train, clean and evolve your buddy', '<b>Game Boy mode</b> for your own ROMs, with a two-way save link to the dex'],
       long: 'Pokédex turns your phone into a Kanto-style Pokédex that works in the real world. A map spawns Pokémon and item stops around you, an AR camera shows them at their real bearing, and every catch or hatch fills in the national dex. Your buddy lives on the PET screen, and a built-in Game Boy mode can read your own Red/Blue/Gold saves and bring your party into the dex.',
       links: [{ t: 'Download APK', u: R + 'Pokedex/releases/latest', go: 1, apk: 1 }, { t: 'Source', u: R + 'Pokedex' }] },
+
+    // `skin` gives a build its own card style on the grid (see SKIN in index.html).
+    { name: 'ZeeT Chat', k: 'HANGOUTS · VIDEO + VOICE', pf: ['web'], th: { a: '#8b5cf6', b: '#ec4899' }, motif: 'chat', skin: 'chat',
+      desc: 'Hang out with your friends — video and voice rooms, private chats and a group wall, plus study, workout and game sessions together.',
+      use: 'Make a room, pick a mode (study, workout, gaming or chill) and share the code or QR. Friends jump in for video or voice, and everything you do together earns XP, points and badges.',
+      feats: ['<b>Video + voice rooms</b> with screen share, push-to-talk, raise hand and floating emoji', '<b>Things to do together</b> — timers, watch-alongs, games, workouts and study sessions', '<b>Private chats</b> saved on your device, plus a group wall for posts, polls and plans', '<b>Friends by code or QR</b>, with flip-over profile cards showing gamertags, badges and gifts', '<b>Levels, streaks and quests</b> — earn XP and points, trade badges in the market', '<b>Installable</b> on your phone or desktop home screen'],
+      long: 'ZeeT is a place to hang out with friends. Rooms are for video or voice chat in four modes — study, workout, gaming or chill — joined with a six-letter code or a QR scan. Around the rooms sit private messages, a shared wall for your groups, a friends list, and a progress page with levels, daily streaks, quests and a badge market. It runs in the browser and installs like an app.',
+      links: [{ t: 'Open', u: 'https://zeet-kappa.vercel.app', go: 1 }, { t: 'Source', u: R + 'ZeeT' }] },
 
     { name: 'CYD Buddy', k: 'DESK PET · FIRMWARE', pf: ['esp32'], th: { a: '#5bd1ff', b: '#ff6ad5' }, motif: 'ghost',
       desc: 'A desk-buddy face for the CYD (ESP32 "Cheap Yellow Display") — animated eyes, moods and touch reactions, with its own life stats, menus and an SD-card phrase bank.',
