@@ -191,7 +191,7 @@
       use: 'Make a room, pick a mode (study, workout, gaming or chill) and share the code or QR. Friends jump in for video or voice, and everything you do together earns XP, points and badges.',
       feats: ['<b>Video + voice rooms</b> with screen share, push-to-talk, raise hand and floating emoji', '<b>Things to do together</b> — timers, watch-alongs, games, workouts and study sessions', '<b>Private chats</b> saved on your device, plus a group wall for posts, polls and plans', '<b>Friends by code or QR</b>, with flip-over profile cards showing gamertags, badges and gifts', '<b>Levels, streaks and quests</b> — earn XP and points, trade badges in the market', '<b>Installable</b> on your phone or desktop home screen'],
       long: 'ZeeT is a place to hang out with friends. Rooms are for video or voice chat in four modes — study, workout, gaming or chill — joined with a six-letter code or a QR scan. Around the rooms sit private messages, a shared wall for your groups, a friends list, and a progress page with levels, daily streaks, quests and a badge market. It runs in the browser and installs like an app.',
-      links: [{ t: 'Open', u: 'https://zeet-kappa.vercel.app', go: 1 }, { t: 'Source', u: R + 'ZeeT' }] },
+      links: [{ t: 'Open', u: 'https://zeetchat.vercel.app', go: 1 }, { t: 'Source', u: R + 'ZeeT' }] },
 
     { name: 'CYD Buddy', k: 'DESK PET · FIRMWARE', pf: ['esp32'], th: { a: '#5bd1ff', b: '#ff6ad5' }, motif: 'ghost',
       desc: 'A desk-buddy face for the CYD (ESP32 "Cheap Yellow Display") — animated eyes, moods and touch reactions, with its own life stats, menus and an SD-card phrase bank.',
