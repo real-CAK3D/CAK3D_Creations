@@ -185,8 +185,7 @@
       long: 'Pokédex turns your phone into a Kanto-style Pokédex that works in the real world. A map spawns Pokémon and item stops around you, an AR camera shows them at their real bearing, and every catch or hatch fills in the national dex. Your buddy lives on the PET screen, and a built-in Game Boy mode can read your own Red/Blue/Gold saves and bring your party into the dex.',
       links: [{ t: 'Download APK', u: R + 'Pokedex/releases/latest', go: 1, apk: 1 }, { t: 'Source', u: R + 'Pokedex' }] },
 
-    // `skin` gives a build its own card style on the grid (see SKIN in index.html).
-    { name: 'ZeeT Chat', k: 'HANGOUTS · VIDEO + VOICE', pf: ['web'], th: { a: '#8b5cf6', b: '#ec4899' }, motif: 'chat', skin: 'chat',
+    { name: 'ZeeT Chat', k: 'HANGOUTS · VIDEO + VOICE', pf: ['web'], th: { a: '#8b5cf6', b: '#ec4899' }, motif: 'chat',
       desc: 'Hang out with your friends — video and voice rooms, private chats and a group wall, plus study, workout and game sessions together.',
       use: 'Make a room, pick a mode (study, workout, gaming or chill) and share the code or QR. Friends jump in for video or voice, and everything you do together earns XP, points and badges.',
       feats: ['<b>Video + voice rooms</b> with screen share, push-to-talk, raise hand and floating emoji', '<b>Things to do together</b> — timers, watch-alongs, games, workouts and study sessions', '<b>Private chats</b> saved on your device, plus a group wall for posts, polls and plans', '<b>Friends by code or QR</b>, with flip-over profile cards showing gamertags, badges and gifts', '<b>Levels, streaks and quests</b> — earn XP and points, trade badges in the market', '<b>Installable</b> on your phone or desktop home screen'],
@@ -238,6 +237,18 @@
       links: [{ t: 'Source', u: R + 'SullivanConnect-App', go: 1 }] },
   ];
 
+  // Card skin per build: its corner icon on the grid (icons live in skins.js).
+  // The card itself is tinted with the build's own `th` colours.
+  const SKINMAP = {
+    'Flocked Up': 'subghz', 'Flying Flocks': 'flock', 'What the Flock!': 'radar', 'MaurCAK3D': 'wifi',
+    'Shelf & Stock': 'jar', 'Home Inventory': 'boxes', 'MapPI3': 'map', 'Foldman': 'fold', 'Classipod': 'wheel',
+    'GTA-Watch': 'watch', 'Hu-Motian': 'sensor', 'CAK3Dvision': 'globe', 'NostalgiaVue': 'tv', 'Spac3-Gh0st': 'ghost',
+    'TorqueClock': 'gauge', 'Cell-u-Lure': 'phones', 'Platform of Things': 'cube', 'Tiny Truck': 'truck', '3D PC': 'monitor',
+    'The Corner Chronicle': 'paper', 'NeuroLab': 'pulse', 'Scanimal': 'pet', 'Pokédex': 'ball', 'ZeeT Chat': 'chat',
+    'CYD Buddy': 'eyes', 'Sullivan Connect': 'wrench', 'CAK3D-Creations Shop': 'bag', 'Onstell': 'kvm', 'CAK3DBot': 'bot',
+    'Inventory App': 'clipboard', 'Sullivan Connect App': 'team',
+  };
+
   // Stable URL slug for a build's own page (app.html?id=slug).
   // Accents are folded first, so "Pokédex" becomes "pokedex" rather than "pok-dex".
   const slug = (name) => String(name).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -247,6 +258,7 @@
   PROJECTS.forEach((p) => {
     p.cat = CATMAP[p.name] || 'tools';
     p.slug = slug(p.name);
+    p.skin = SKINMAP[p.name] || '';
     const src = p.links.find((l) => l.t === 'Source');
     if (src) p.repo = src.u.slice(R.length).split('/')[0];
     p.links = p.links.filter((l) => l.t !== 'Source');
