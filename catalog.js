@@ -30,7 +30,7 @@
   ];
 
   const CATMAP = {
-    'Flocked Up': 'rf', 'Flying Flocks': 'rf', 'What the Flock!': 'rf', 'MaurCAK3D': 'rf', 'Spac3-Gh0st': 'rf', 'Hu-Motian': 'rf', 'CAK3Dvision': 'rf',
+    'Flocked Up': 'rf', 'Flying Flocks': 'rf', 'What the Flock!': 'rf', 'MaurCAK3D': 'rf', 'wtBLEep': 'rf', 'Spac3-Gh0st': 'rf', 'Hu-Motian': 'rf', 'CAK3Dvision': 'rf',
     'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools', 'Arachnotes': 'tools',
     'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play', 'ZeeT Chat': 'play',
     'Foldman': 'media', 'Classipod': 'media', 'NostalgiaVue': 'media', 'The Corner Chronicle': 'media',
@@ -84,6 +84,13 @@
       feats: ['<b>ESP32 Marauder</b> Wi-Fi recon — scan APs & stations, probe/packet sniff — on a XIAO ESP32-C5', '<b>Biscuit BLE bridge</b> — joins the Flying Flocks fleet wirelessly, its scans plot straight onto the map', '<b>DATA:HEALTH telemetry</b> — live heap, uptime and status in the app\'s Fleet Health view', '<b>USB or BLE</b> — the same newline protocol over a cable or over the air'],
       long: 'MaurCAK3D is the Flying Flocks fleet\'s take on the ESP32 Marauder: justcallmekoko\'s Wi-Fi recon firmware with a Biscuit bridge grafted on, so a XIAO ESP32-C5 running it shows up in the app over BLE exactly like a Biscuit board and streams its scans onto the shared map. Built with -DBISCUIT_BRIDGE, it mirrors the same line protocol over USB-CDC and BLE.',
       links: [{ t: 'Flash / Download', u: 'flash.html', go: 1 }, { t: 'Release', u: R + 'MaurCAK3D/releases/latest' }, { t: 'Source', u: R + 'MaurCAK3D' }, { t: 'Upstream', u: 'https://github.com/justcallmekoko/ESP32Marauder' }] },
+
+    { name: 'wtBLEep', k: 'DUAL-BAND · SUB-GHZ NODE', pf: ['esp32'], th: { a: '#4fd1ff', b: '#ffb347' }, motif: 'crow',
+      desc: 'A dual-band Wi-Fi + sub-GHz sensor node for the Flying Flocks fleet — a XIAO ESP32-C5 with a CC1101 that sees the 5 GHz networks other boards miss and listens across 315–915 MHz.',
+      use: 'Flash it to a XIAO ESP32-C5 wired to a CC1101 and it shows up in the Flying Flocks app as "wtBLEep". Drive it over BLE or a USB cable, and its scans land on your map with the rest of the fleet.',
+      feats: ['<b>Dual-band Wi-Fi scan</b> — 2.4 and 5 GHz access points', '<b>Sub-GHz sweep</b> across 315, 433, 868 and 915 MHz for band activity on the map', '<b>Raw decode</b> of tyre sensors, 433 MHz weather stations and keyfobs', '<b>BLE or USB</b> — speaks the Biscuit protocol both ways, so it joins the fleet like any board', 'Optional replay build, <b>your own devices only</b> — the app confirms ownership first'],
+      long: 'wtBLEep is one board doing three jobs every sweep: a dual-band Wi-Fi scan that feeds the 5 GHz access points the 2.4 GHz-only boards can\'t see, an RSSI sweep of the sub-GHz bands, and raw decoding of tyre sensors, weather stations and remotes through the CC1101\'s data line. It advertises as wtBLEep and mirrors the same line protocol over USB serial, so the Flying Flocks app can run it wirelessly or tethered. It has no status LED; a dark board is normal.',
+      links: [{ t: 'Flash / Download', u: 'flash.html', go: 1 }, { t: 'Release', u: R + 'wtBLEep/releases/latest' }, { t: 'Source', u: R + 'wtBLEep' }] },
 
     { name: 'Foldman', k: 'FOLDABLE · MUSIC', pf: ['android'], th: { a: '#f0722b', b: '#c4501a' }, motif: 'tech',
       desc: 'A walkman for the Galaxy Z Fold — folded it\'s a portable cassette player, unfolded it lays down into a deck with real latching keys and VU needles. Free radio, podcasts, YouTube audio and Spotify, six skins. A fork of deveshrai\'s Foldman.',
@@ -261,7 +268,7 @@
   // Card skin per build: its corner icon on the grid (icons live in skins.js).
   // The card itself is tinted with the build's own `th` colours.
   const SKINMAP = {
-    'Flocked Up': 'subghz', 'Flying Flocks': 'flock', 'What the Flock!': 'radar', 'MaurCAK3D': 'wifi',
+    'Flocked Up': 'subghz', 'Flying Flocks': 'flock', 'What the Flock!': 'radar', 'MaurCAK3D': 'wifi', 'wtBLEep': 'node',
     'Shelf & Stock': 'jar', 'Home Inventory': 'boxes', 'MapPI3': 'map', 'Foldman': 'fold', 'Classipod': 'wheel',
     'GTA-Watch': 'watch', 'Hu-Motian': 'sensor', 'CAK3Dvision': 'globe', 'NostalgiaVue': 'tv', 'Spac3-Gh0st': 'ghost',
     'TorqueClock': 'gauge', 'Cell-u-Lure': 'phones', 'Platform of Things': 'cube', 'Tiny Truck': 'truck', '3D PC': 'monitor',
