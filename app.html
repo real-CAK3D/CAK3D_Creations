@@ -218,6 +218,10 @@
         S.sm=Array.from({length:10},()=>({x:R()*W,y:H*(.6+R()*.5),r:(26+R()*40)*dpr,sp:(.2+R()*.4)*dpr,ph:R()*6.28}));},
       truck(){S.p=[];S.track=0;},
       mc(){S.c=Array.from({length:26},()=>({x:R()*W,y:R()*H,s:(16+R()*22)*dpr,sp:(.2+R()*.5)*dpr,k:R()*3|0}));},
+      blackhole(){const m=Math.min(W,H);S.rc=m*.07;S.st=Array.from({length:90},()=>({x:R()*W,y:R()*H,ph:R()*6.28,r:(R()*1.1+.3)*dpr}));
+        S.p=Array.from({length:220},()=>({a:R()*6.28,r:S.rc*1.6+R()*m*.45,s:(R()*1.4+.5)*dpr}));},
+      zen(){S.pt=Array.from({length:22},()=>({x:R()*W,y:R()*H,sp:(.3+R()*.6)*dpr,sz:(4+R()*5)*dpr,rot:R()*6.28,vr:(R()-.5)*.04,sw:R()*6.28}));
+        S.st=Array.from({length:3},(_,i)=>({x:W*(.2+i*.3+R()*.1),y:H*(.35+R()*.4),r:(22+R()*26)*dpr}));},
       chat(){S.b=Array.from({length:Math.max(8,Math.min(16,W*H/90000|0))},()=>chatB(true));},
       ghost(){S.g=Array.from({length:10},()=>({x:R()*W,y:R()*H,s:(16+R()*22)*dpr,sp:(.2+R()*.5)*dpr*(R()<.5?1:-1),ph:R()*6.28}));},
     };
@@ -305,6 +309,30 @@
         if(R()<.3)S.p.push({x:R()*W,y:H*(.82+R()*.12),r:4*dpr,a:.4,g:(.3+R()*.5)*dpr});
         for(let i=S.p.length-1;i>=0;i--){const d=S.p[i];d.r+=d.g;d.a-=.008;if(d.a<=0){S.p.splice(i,1);continue;}x.globalAlpha=d.a*.4;x.fillStyle=hx(ca,1);x.beginPath();x.arc(d.x,d.y,d.r,0,7);x.fill();}
         x.globalAlpha=.12;x.strokeStyle=ca;x.lineWidth=3*dpr;x.setLineDash([12*dpr,16*dpr]);S.track-=2*dpr;x.lineDashOffset=S.track;x.beginPath();x.moveTo(0,H*.9);x.lineTo(W,H*.9);x.moveTo(0,H*.95);x.lineTo(W,H*.95);x.stroke();x.setLineDash([]);x.globalAlpha=1;},
+      // blackhole (BlackHole): stars, a tilted disk of note-stars spiralling in, a dark core and its photon ring.
+      blackhole(){const cx=W*.5,cy=H*.5,rc=S.rc,m=Math.min(W,H);
+        for(const s of S.st){x.globalAlpha=(.3+.7*(Math.sin(t*1.5+s.ph)*.5+.5))*.6;x.fillStyle='#e8e4ff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();}
+        const g=x.createRadialGradient(cx,cy,rc,cx,cy,rc*5);g.addColorStop(0,hx(ca,.22));g.addColorStop(1,hx(ca,0));x.globalAlpha=1;x.fillStyle=g;x.fillRect(0,0,W,H);
+        const pt=(front)=>{for(const p of S.p){if((Math.sin(p.a)>0)!==front)continue;const px=cx+Math.cos(p.a)*p.r,py=cy+Math.sin(p.a)*p.r*.3,k=Math.min(1,(p.r-rc)/(m*.4));
+          x.globalAlpha=.25+(1-k)*.6;x.fillStyle=k<.45?ca:cb;x.beginPath();x.arc(px,py,p.s,0,7);x.fill();}};
+        for(const p of S.p){p.a+=.0016*m/p.r;p.r-=p.r*.0009;if(p.r<rc*1.25){p.r=rc*1.6+R()*m*.45;p.a=R()*6.28;}}
+        pt(false);
+        x.globalAlpha=.35;x.strokeStyle=ca;x.lineWidth=3*dpr;x.beginPath();x.ellipse(cx,cy-rc*.15,rc*1.55,rc*1.3,0,Math.PI,0);x.stroke();
+        x.globalAlpha=1;x.fillStyle='#000';x.beginPath();x.arc(cx,cy,rc,0,7);x.fill();
+        x.globalAlpha=.8;x.strokeStyle=cb;x.lineWidth=2*dpr;x.shadowColor=cb;x.shadowBlur=14*dpr;x.beginPath();x.arc(cx,cy,rc*1.04,0,7);x.stroke();x.shadowBlur=0;
+        pt(true);x.globalAlpha=1;},
+      // zen (theZen): raked sand that ripples slowly, rings raked around stones, falling petals.
+      zen(){x.lineWidth=1.5*dpr;x.strokeStyle=ca;
+        for(let gy=10*dpr;gy<H;gy+=14*dpr){x.globalAlpha=.07;x.beginPath();
+          for(let gx=0;gx<=W;gx+=8*dpr){let yy=gy+Math.sin(gx*.008+gy*.02+t*.35)*3*dpr;
+            for(const st of S.st){const d=Math.hypot(gx-st.x,gy-st.y);if(d<st.r*2.6){yy=NaN;break;}}
+            if(isNaN(yy)){x.stroke();x.beginPath();continue;}x.lineTo(gx,yy);}x.stroke();}
+        for(const st of S.st){for(let k=1;k<=4;k++){x.globalAlpha=.1;x.beginPath();x.ellipse(st.x,st.y,st.r+k*st.r*.38,(st.r+k*st.r*.38)*.8,0,0,7);x.stroke();}
+          x.globalAlpha=.55;x.fillStyle='#141716';x.beginPath();x.ellipse(st.x,st.y,st.r,st.r*.72,0,0,7);x.fill();
+          x.globalAlpha=.18;x.fillStyle=ca;x.beginPath();x.ellipse(st.x-st.r*.25,st.y-st.r*.25,st.r*.4,st.r*.22,-.4,0,7);x.fill();}
+        for(const l of S.pt){l.y+=l.sp;l.rot+=l.vr;l.x+=Math.sin(t+l.sw)*.5*dpr;if(l.y>H+l.sz){l.y=-l.sz;l.x=R()*W;}
+          x.save();x.translate(l.x,l.y);x.rotate(l.rot);x.globalAlpha=.5;x.fillStyle=cb;x.beginPath();x.ellipse(0,0,l.sz,l.sz*.6,0,0,7);x.fill();x.restore();}
+        x.globalAlpha=1;},
       // chat (ZeeT): message bubbles drift up the screen — some typing, some text,
       // some voice notes — over two soft voice waves along the bottom.
       chat(){x.lineWidth=2*dpr;

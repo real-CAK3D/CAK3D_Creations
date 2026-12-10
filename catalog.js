@@ -34,7 +34,7 @@
     'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools',
     'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play', 'ZeeT Chat': 'play',
     'Foldman': 'media', 'Classipod': 'media', 'NostalgiaVue': 'media', 'The Corner Chronicle': 'media',
-    'Platform of Things': 'world', 'Tiny Truck': 'world', '3D PC': 'world', 'NeuroLab': 'world',
+    'Platform of Things': 'world', 'BlackHole': 'world', 'theZen': 'world', 'Tiny Truck': 'world', '3D PC': 'world', 'NeuroLab': 'world',
     'CAK3D-Creations Shop': 'tools', 'Onstell': 'tools', 'CAK3DBot': 'tools', 'Inventory App': 'tools',
     'Sullivan Connect': 'tools', 'Sullivan Connect App': 'tools',
   };
@@ -159,6 +159,20 @@
       feats: ['<b>Explorable 3D desk</b> and machine', '<b>Boot it up</b> and interact', '<b>A fun take</b> on a computer you can walk into', '<b>Browser-based</b>'],
       links: [{ t: 'Source', u: R + '3D-PC' }] },
 
+    { name: 'BlackHole', k: 'NOTES · 3D MAP', pf: ['web', 'windows', 'mac', 'linux'], th: { a: '#ffb45c', b: '#8b7bff' }, motif: 'blackhole',
+      desc: 'Your notes as a galaxy — a black hole sits in the middle, every note orbits it as a star, and light bends around it. Runs on your GPU, fully on your computer.',
+      use: 'Open the live map, drag to spin it, scroll to zoom and click a star to read the note. Point it at your own Markdown folder or Obsidian vault to see your whole second brain as one black hole.',
+      feats: ['<b>3D black hole</b> with real-looking light bending, drawn on the GPU', '<b>Every note is a star</b> — click one to read it', '<b>Obsidian plugin</b> that opens your vault in its own tab (Windows, Mac and Linux)', '<b>Any notes folder</b> becomes a single HTML file you can open in a browser', '<b>Private</b> — no server, no tracking, no network requests'],
+      long: 'BlackHole turns a pile of notes into a place you can fly around. It reads a folder of Markdown files or an Obsidian vault, places each note as a star in orbit, and renders the black hole and its lensed light live on the GPU. It is only the view: no note-taking, AI or sync built in, and nothing leaves your computer. It is CAK3D\'s copy of Second Brain Black Hole by williamwasen (MIT).',
+      links: [{ t: 'Open', u: 'https://cak3dhole.vercel.app', go: 1 }, { t: 'Source', u: R + 'BlackHole' }] },
+
+    { name: 'theZen', k: 'ZEN GARDEN · 3D', pf: ['web'], th: { a: '#d9c7a3', b: '#e8908a' }, motif: 'zen',
+      desc: 'A 3D zen garden for your phone — rake real-feeling sand with your finger, arrange bonsai, stones, bridges and lanterns, and read the day\'s quotes carved into stone.',
+      use: 'Rake with one finger, turn and zoom with two. Press and hold to pick pieces up, tap a quote stone to read it, and switch between day, dusk and night as the music plays along.',
+      feats: ['<b>Live sand</b> that grooves, ridges and slumps like the real thing', '<b>34 Blender-built pieces</b> — bonsai, rocks, torii, bridges, lanterns, koi, cranes and more', '<b>Quote stones</b> carved with the day\'s uplifting quotes', '<b>Day, dusk and night</b> plus four seasons — petals, leaves and snow', '<b>Generative music</b> with koto plucks, a singing bowl and sand that sounds like your rake', '<b>Saves on your device</b> — your layout and sand stay put'],
+      long: 'theZen is a pocket zen garden built with three.js. The sand is a live heightfield: every tine digs a groove, pushes grains into ridges, and steep slopes slump back, and the sand re-rakes itself in rings around anything you place. Pieces come from a Blender-built library of 34 models, with 4 trays, 3 scenes and 5 rakes. Lighting, seasons and generative music set the mood, and everything is saved on your device.',
+      links: [{ t: 'Open', u: 'https://thezen.vercel.app', go: 1 }, { t: 'Source', u: R + 'Zen-G' }] },
+
     { name: 'The Corner Chronicle', k: 'NEWS · PWA', pf: ['web'], th: { a: '#e07a24', b: '#9c2a1c' }, motif: 'news',
       desc: 'A newsstand on your home screen — every paper on the rack with its own cover and an unread badge, ringing when a new issue lands.',
       use: 'Add it to your home screen and it becomes a newsstand — each paper on the rack with its own cover, badging and ringing when a fresh issue drops.',
@@ -246,7 +260,7 @@
     'TorqueClock': 'gauge', 'Cell-u-Lure': 'phones', 'Platform of Things': 'cube', 'Tiny Truck': 'truck', '3D PC': 'monitor',
     'The Corner Chronicle': 'paper', 'NeuroLab': 'pulse', 'Scanimal': 'pet', 'Pokédex': 'ball', 'ZeeT Chat': 'chat',
     'CYD Buddy': 'eyes', 'Sullivan Connect': 'wrench', 'CAK3D-Creations Shop': 'bag', 'Onstell': 'kvm', 'CAK3DBot': 'bot',
-    'Inventory App': 'clipboard', 'Sullivan Connect App': 'team',
+    'Inventory App': 'clipboard', 'Sullivan Connect App': 'team', 'BlackHole': 'hole', 'theZen': 'zen',
   };
 
   // Stable URL slug for a build's own page (app.html?id=slug).
