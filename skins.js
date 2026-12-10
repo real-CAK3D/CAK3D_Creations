@@ -36,6 +36,8 @@
     bag: '<path class="sb ln" d="M24 16v-4a8 8 0 0 1 16 0v4"/><path class="a" d="M14 16h36l-3 28H17z"/><path class="w" opacity=".9" d="M32 25l1.6 3.4 3.4 1.6-3.4 1.6L32 35l-1.6-3.4L27 30l3.4-1.6z"/><path class="b tw" d="M54 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/><path class="b tw d2" d="M8 10l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
     kvm: '<rect class="a" x="2" y="10" width="26" height="20" rx="3" opacity=".85"/><rect class="b" x="36" y="10" width="26" height="20" rx="3" opacity=".85"/><path class="sa ln" d="M15 30v6M9 38h12M49 30v6M43 38h12"/><g class="glide"><path class="w" d="M12 14v11l3-3 2 5 2-1-2-5h4z"/></g>',
     bot: '<path class="sb ln" d="M32 10V4"/><circle class="b blink" cx="32" cy="4" r="3"/><rect class="a" x="14" y="10" width="36" height="28" rx="8"/><rect class="d" x="19" y="16" width="26" height="14" rx="5"/><g class="blink2"><circle class="b" cx="26" cy="23" r="3"/><circle class="b" cx="38" cy="23" r="3"/></g><rect class="a" x="8" y="20" width="5" height="10" rx="2"/><rect class="a" x="51" y="20" width="5" height="10" rx="2"/><path class="sa ln" d="M24 42h16"/>',
+    hole: '<circle class="b pul" cx="32" cy="24" r="14" opacity=".35"/><circle class="d" cx="32" cy="24" r="9"/><circle class="sb ln" cx="32" cy="24" r="10" stroke-width="2"/><ellipse class="sa ln dash" cx="32" cy="26" rx="28" ry="7"/><circle class="w tw" cx="6" cy="8" r="1.6"/><circle class="w tw d2" cx="56" cy="6" r="1.4"/><circle class="w tw d3" cx="52" cy="42" r="1.4"/>',
+    zen: '<rect class="a" x="3" y="12" width="58" height="32" rx="5" opacity=".28"/><path class="sa ln rake" d="M7 20q7-4 14 0t14 0t14 0t10 0M7 28q7-4 14 0t14 0t14 0t10 0M7 36q7-4 14 0t14 0t14 0t10 0" stroke-width="2"/><ellipse class="d" cx="41" cy="28" rx="8" ry="5.5"/><ellipse class="sa ln" cx="41" cy="28" rx="12" ry="8.5" stroke-width="1.5" opacity=".7"/><ellipse class="b fall" cx="16" cy="4" rx="3" ry="2"/><ellipse class="b fall d3" cx="54" cy="2" rx="2.6" ry="1.8"/>',
   };
   // ZeeT's typing bubble + voice-note reply is HTML rather than SVG.
   const CHAT = '<span class="skin-ic skin-chat-ic" aria-hidden="true"><span class="cb a"><i></i><i></i><i></i></span><span class="cb b"><b></b><b></b><b></b><b></b></span></span>';
@@ -72,6 +74,8 @@
   .skin-ic .tw{animation:sk-tw 1.6s ease-in-out infinite}
   .skin-ic .glide{animation:sk-glide 3.2s ease-in-out infinite}
   .skin-ic .vb{transform-box:view-box}
+  .skin-ic .rake{stroke-dasharray:6 3;animation:sk-dash 4s linear infinite}
+  .skin-ic .fall{animation:sk-fall 3.4s ease-in infinite}
   @keyframes sk-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
   @keyframes sk-spin{to{transform:rotate(360deg)}}
   @keyframes sk-blink{0%,100%{opacity:1}50%{opacity:.2}}
@@ -93,6 +97,7 @@
   @keyframes sk-tilt{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
   @keyframes sk-tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
   @keyframes sk-glide{0%,10%{transform:translateX(0)}45%,60%{transform:translateX(34px)}95%,100%{transform:translateX(0)}}
+  @keyframes sk-fall{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(6px,14px) rotate(160deg);opacity:0}}
   @media (prefers-reduced-motion:reduce){.skin-ic *{animation:none!important}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
