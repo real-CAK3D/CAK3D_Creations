@@ -31,7 +31,7 @@
 
   const CATMAP = {
     'Flocked Up': 'rf', 'Flying Flocks': 'rf', 'What the Flock!': 'rf', 'MaurCAK3D': 'rf', 'Spac3-Gh0st': 'rf', 'Hu-Motian': 'rf', 'CAK3Dvision': 'rf',
-    'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools',
+    'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools', 'Arachnotes': 'tools',
     'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play', 'ZeeT Chat': 'play',
     'Foldman': 'media', 'Classipod': 'media', 'NostalgiaVue': 'media', 'The Corner Chronicle': 'media',
     'Platform of Things': 'world', 'CAK3Dhole': 'world', 'theZen': 'world', 'Tiny Truck': 'world', '3D PC': 'world', 'NeuroLab': 'world',
@@ -134,6 +134,13 @@
       feats: ['<b>Per-job timers</b> you start and stop on the phone', '<b>Daily tally</b> of hours and jobs', '<b>Shift tracking</b> for the shop', '<b>Phone-first</b>, works in the browser too'],
       links: [{ t: 'APK', u: R + 'Torque-Timer/releases/latest', go: 1, apk: 1 }, { t: 'Source', u: R + 'Torque-Timer' }] },
 
+    { name: 'Arachnotes', k: 'STUDY · READER', pf: ['android', 'web'], th: { a: '#f3d27a', b: '#c8473f' }, motif: 'spider',
+      desc: 'Give it any text and an animated spider crawls it keyword by keyword, sorts the keywords into topics, and spins it into a study guide, flashcards, a keyword map and cited notes.',
+      use: 'Paste text or open a web page, PDF, EPUB, Office file or a photo of a page. Watch the spider crawl it, then study from the guide, flashcards, map and timeline it builds, all with numbered citations.',
+      feats: ['<b>Reads almost anything</b> — web pages, PDFs, EPUBs, Office files, subtitles, code and photos of pages', '<b>Topics and keywords</b> sorted live by the spider, with how sure it is', '<b>Study material</b> — study guide, spaced-repetition flashcards, keyword map, timeline and outline', '<b>Real citations</b> in APA, MLA or Chicago, plus Zotero and BibTeX export', '<b>Ask the text</b> questions, with an optional AI — including a free one that runs on your device', '<b>Code reader</b> that maps every function and variable as a spider web', '<b>No accounts</b> — move crawls between devices with a code'],
+      long: 'Arachnotes is a reading and study app for Android and the web. Its spider is drawn and animated in code: it walks on eight legs, spins threads between keywords, wraps finished topics into egg sacs, hunts flies and spins a web in the corner when it is bored. Keyword finding, topics, the map and citations all run on the device; an AI is only used for written summaries and answers, and you choose which one. Every reading and study feature is free, with extra spider looks in the Android store.',
+      links: [{ t: 'Open web app', u: 'https://arachnotes.vercel.app', go: 1 }, { t: 'Download APK', u: R + 'CAK3D-Crawler/releases/latest', apk: 1 }, { t: 'Website', u: 'https://arachnotes-web.vercel.app' }, { t: 'Source', u: R + 'CAK3D-Crawler' }] },
+
     { name: 'Cell-u-Lure', k: 'REMOTE · SCREEN SHARE', pf: ['android'], th: { a: '#2fbf71', b: '#2d5bd7' }, motif: 'tech',
       desc: 'See and control any of your linked Android phones from any other — a floating bubble opens a live view of another phone, and you can tap, swipe and type on it.',
       use: 'Make one phone the Primary and link the others with a one-time code. From then on, tap the floating bubble, pick a phone, and you are looking at its screen — on the same Wi-Fi, over Tailscale, or across mobile data.',
@@ -164,7 +171,7 @@
       use: 'Open the live map, drag to spin it, scroll to zoom and click a star to read the note. Point it at your own Markdown folder or Obsidian vault to see your whole second brain as one black hole.',
       feats: ['<b>3D black hole</b> with real-looking light bending, drawn on the GPU', '<b>Every note is a star</b> — click one to read it', '<b>Obsidian plugin</b> that opens your vault in its own tab (Windows, Mac and Linux)', '<b>Any notes folder</b> becomes a single HTML file you can open in a browser', '<b>Private</b> — no server, no tracking, no network requests'],
       long: 'CAK3Dhole turns a pile of notes into a place you can fly around. It reads a folder of Markdown files or an Obsidian vault, places each note as a star in orbit, and renders the black hole and its lensed light live on the GPU. It is only the view: no note-taking, AI or sync built in, and nothing leaves your computer. It is CAK3D\'s copy of Second Brain Black Hole by williamwasen (MIT).',
-      links: [{ t: 'Open', u: 'https://cak3dhole.vercel.app', go: 1 }, { t: 'Source', u: R + 'BlackHole' }] },
+      links: [{ t: 'Open', u: 'https://cak3dhole.vercel.app', go: 1 }, { t: 'Source', u: R + 'CAK3Dhole' }] },
 
     { name: 'theZen', k: 'ZEN GARDEN · 3D', pf: ['web'], th: { a: '#d9c7a3', b: '#e8908a' }, motif: 'zen',
       desc: 'A 3D zen garden for your phone — rake real-feeling sand with your finger, arrange bonsai, stones, bridges and lanterns, and read the day\'s quotes carved into stone.',
@@ -260,7 +267,7 @@
     'TorqueClock': 'gauge', 'Cell-u-Lure': 'phones', 'Platform of Things': 'cube', 'Tiny Truck': 'truck', '3D PC': 'monitor',
     'The Corner Chronicle': 'paper', 'NeuroLab': 'pulse', 'Scanimal': 'pet', 'Pokédex': 'ball', 'ZeeT Chat': 'chat',
     'CYD Buddy': 'eyes', 'Sullivan Connect': 'wrench', 'CAK3D-Creations Shop': 'bag', 'Onstell': 'kvm', 'CAK3DBot': 'bot',
-    'Inventory App': 'clipboard', 'Sullivan Connect App': 'team', 'CAK3Dhole': 'hole', 'theZen': 'zen',
+    'Inventory App': 'clipboard', 'Arachnotes': 'spider', 'Sullivan Connect App': 'team', 'CAK3Dhole': 'hole', 'theZen': 'zen',
   };
 
   // Stable URL slug for a build's own page (app.html?id=slug).

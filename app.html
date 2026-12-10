@@ -222,6 +222,9 @@
         S.p=Array.from({length:220},()=>({a:R()*6.28,r:S.rc*1.6+R()*m*.45,s:(R()*1.4+.5)*dpr}));},
       zen(){S.pt=Array.from({length:22},()=>({x:R()*W,y:R()*H,sp:(.3+R()*.6)*dpr,sz:(4+R()*5)*dpr,rot:R()*6.28,vr:(R()-.5)*.04,sw:R()*6.28}));
         S.st=Array.from({length:3},(_,i)=>({x:W*(.2+i*.3+R()*.1),y:H*(.35+R()*.4),r:(22+R()*26)*dpr}));},
+      spider(){S.w=[];S.k=[];let y=90*dpr;while(y<H-30*dpr){let xx=24*dpr;while(xx<W-60*dpr){const w=(18+R()*60)*dpr;
+          const key=R()<.08;if(key)S.k.push(S.w.length);S.w.push({x:xx,y,w,key,hit:0});xx+=w+10*dpr;}y+=28*dpr;}
+        S.sp={x:W*.5,y:H*.5,a:0,tg:null};S.tr=[];},
       chat(){S.b=Array.from({length:Math.max(8,Math.min(16,W*H/90000|0))},()=>chatB(true));},
       ghost(){S.g=Array.from({length:10},()=>({x:R()*W,y:R()*H,s:(16+R()*22)*dpr,sp:(.2+R()*.5)*dpr*(R()<.5?1:-1),ph:R()*6.28}));},
     };
@@ -333,6 +336,20 @@
         for(const l of S.pt){l.y+=l.sp;l.rot+=l.vr;l.x+=Math.sin(t+l.sw)*.5*dpr;if(l.y>H+l.sz){l.y=-l.sz;l.x=R()*W;}
           x.save();x.translate(l.x,l.y);x.rotate(l.rot);x.globalAlpha=.5;x.fillStyle=cb;x.beginPath();x.ellipse(0,0,l.sz,l.sz*.6,0,0,7);x.fill();x.restore();}
         x.globalAlpha=1;},
+      // spider (Arachnotes): lines of text, a spider crawling keyword to keyword, silk threads between the ones it caught.
+      spider(){const cx0=W,cy0=0;x.strokeStyle=hx('#dde3df',.06);x.lineWidth=dpr;
+        for(let i=0;i<=8;i++){const an=Math.PI/2+i/8*Math.PI/2;x.beginPath();x.moveTo(cx0,cy0);x.lineTo(cx0+Math.cos(an)*260*dpr,cy0+Math.sin(an)*260*dpr);x.stroke();}
+        for(let r=40;r<=240;r+=40){x.beginPath();x.arc(cx0,cy0,r*dpr,Math.PI/2,Math.PI);x.stroke();}
+        for(const w of S.w){if(w.hit>0)w.hit-=.002;x.globalAlpha=w.key?(.14+Math.max(0,w.hit)*.4):.05;x.fillStyle=w.key?ca:'#dde3df';x.fillRect(w.x,w.y,w.w,7*dpr);}
+        x.globalAlpha=.35;x.strokeStyle=cb;x.lineWidth=1.2*dpr;x.beginPath();S.tr.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.lineTo(S.sp.x,S.sp.y);x.stroke();
+        const sp=S.sp;if(!sp.tg&&S.k.length){sp.tg=S.w[S.k[R()*S.k.length|0]];}
+        if(sp.tg){const tx=sp.tg.x+sp.tg.w/2,ty=sp.tg.y+3*dpr,dx=tx-sp.x,dy=ty-sp.y,d=Math.hypot(dx,dy);sp.a=Math.atan2(dy,dx);
+          if(d<2*dpr){sp.tg.hit=1;S.tr.push({x:tx,y:ty});if(S.tr.length>7)S.tr.shift();sp.tg=null;}else{const v=Math.min(d,2.4*dpr);sp.x+=dx/d*v;sp.y+=dy/d*v;}}
+        x.save();x.translate(sp.x,sp.y);x.rotate(sp.a+Math.PI/2);x.scale(1.8,1.8);x.globalAlpha=.85;x.strokeStyle=cb;x.lineWidth=1.6*dpr;
+        for(const sd of [-1,1])for(let i=0;i<4;i++){const ph=(i-1.5)*.55+Math.sin(t*14+i*1.7+(sd>0?Math.PI:0))*.22,c=Math.cos(ph),sn=Math.sin(ph);
+          x.beginPath();x.moveTo(0,0);x.lineTo(sd*c*8*dpr,sn*8*dpr-4*dpr);x.lineTo(sd*c*15*dpr,sn*15*dpr+(i-1.5)*2*dpr);x.stroke();}
+        x.fillStyle='#191b1e';x.strokeStyle=ca;x.lineWidth=1.2*dpr;x.beginPath();x.ellipse(0,5*dpr,5*dpr,6.5*dpr,0,0,7);x.fill();x.stroke();
+        x.beginPath();x.arc(0,-4*dpr,3.5*dpr,0,7);x.fill();x.stroke();x.restore();x.globalAlpha=1;},
       // chat (ZeeT): message bubbles drift up the screen — some typing, some text,
       // some voice notes — over two soft voice waves along the bottom.
       chat(){x.lineWidth=2*dpr;
