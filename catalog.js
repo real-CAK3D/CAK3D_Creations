@@ -166,7 +166,7 @@
       desc: "A first-person 3D portfolio world — walk through CAK3D's bots, servers, apps, the garage and the trail, each its own little place.",
       use: 'Instead of a list of links, walk through CAK3D\'s work in first person — each project is a place you can visit in a little 3D world.',
       feats: ['<b>First-person 3D</b> portfolio you walk around', '<b>Each build is a place</b> — bots, servers, apps, garage, trail', '<b>Runs in any browser</b>', '<b>A playful front door</b> to everything else here'],
-      links: [{ t: 'Enter', u: 'https://real-cak3d.github.io/', go: 1 }, { t: 'Source', u: R + 'platform-of-things' }] },
+      links: [{ t: 'Enter', u: 'https://real-cak3d.github.io/platform-of-things/', go: 1 }, { t: 'Source', u: R + 'platform-of-things' }] },
 
     { name: 'Tiny Truck', k: '3D · DRIVING', pf: ['web'], th: { a: '#ff87a2', b: '#d5ff95' }, motif: 'truck',
       desc: "Drive a little truck around a 3D world of CAK3D's work — physics, dust, and big name-letters in the landing zone.",
@@ -178,7 +178,7 @@
       desc: 'An explorable 3D computer — boot it up, sit at the desk and poke around the machine.',
       use: 'Sit down at a virtual desk, power on the machine and poke around — an explorable 3D computer you can actually boot and use.',
       feats: ['<b>Explorable 3D desk</b> and machine', '<b>Boot it up</b> and interact', '<b>A fun take</b> on a computer you can walk into', '<b>Browser-based</b>'],
-      links: [{ t: 'Source', u: R + '3D-PC' }] },
+      links: [{ t: 'Open', u: 'https://cak3d-pc.vercel.app', go: 1 }, { t: 'Source', u: R + '3D-PC' }] },
 
     { name: 'CAK3Dhole', k: 'NOTES · 3D MAP', pf: ['web', 'windows', 'mac', 'linux'], th: { a: '#ffb45c', b: '#8b7bff' }, motif: 'blackhole',
       desc: 'Your notes as a galaxy — a black hole sits in the middle, every note orbits it as a star, and light bends around it. Runs on your GPU, fully on your computer.',
