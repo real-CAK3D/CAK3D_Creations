@@ -40,6 +40,7 @@
     zen: '<rect class="a" x="3" y="12" width="58" height="32" rx="5" opacity=".28"/><path class="sa ln rake" d="M7 20q7-4 14 0t14 0t14 0t10 0M7 28q7-4 14 0t14 0t14 0t10 0M7 36q7-4 14 0t14 0t14 0t10 0" stroke-width="2"/><ellipse class="d" cx="41" cy="28" rx="8" ry="5.5"/><ellipse class="sa ln" cx="41" cy="28" rx="12" ry="8.5" stroke-width="1.5" opacity=".7"/><ellipse class="b fall" cx="16" cy="4" rx="3" ry="2"/><ellipse class="b fall d3" cx="54" cy="2" rx="2.6" ry="1.8"/>',
     spider: '<path class="sa ln" opacity=".5" stroke-width="1.3" d="M2 2L34 2M2 2L2 34M2 2L26 26M2 2L32 15M2 2L15 32M11 2Q10 10 2 11M20 2Q18 13 13 18Q10 21 2 20M30 2Q28 18 20 23Q14 29 2 30"/><g class="dangle"><path class="sa ln" stroke-width="1.2" d="M46 -10v18"/><path class="sb ln" stroke-width="2.2" d="M39 16l-8-7M38 21h-10M39 26l-8 6M40 30l-5 8M53 16l8-7M54 21h10M53 26l8 6M52 30l5 8"/><ellipse cx="46" cy="25" rx="7.5" ry="9" style="fill:#191b1e;stroke:var(--sa);stroke-width:1.6"/><circle cx="46" cy="13" r="4.5" style="fill:#191b1e;stroke:var(--sa);stroke-width:1.6"/><path class="b" d="M46 19l3 5-3 5-3-5z"/></g>',
     node: '<rect class="a" x="16" y="20" width="28" height="24" rx="4" opacity=".85"/><rect class="d" x="23" y="26" width="14" height="12" rx="2"/><path class="w-ln" stroke-width="1.5" d="M20 24v16M40 24v16"/><path class="sa ln" d="M30 20V8"/><path class="sa ln pul" d="M24 10a8 8 0 0 1 12 0"/><path class="sb ln pul d2" d="M19 5a15 15 0 0 1 22 0"/><path class="sb ln dash" stroke-width="2" d="M46 30q3-6 6 0t6 0"/><path class="sb ln dash" stroke-width="2" d="M2 30q3-6 6 0t6 0"/>',
+    threat: '<rect class="d" x="2" y="6" width="60" height="36" rx="4"/><path class="sb ln" opacity=".3" style="stroke-width:.8" d="M2 18h60M2 30h60M17 6v36M32 6v36M47 6v36"/><path class="sb" opacity=".45" style="fill:var(--sb)" d="M8 14q6-4 12 0l2 6-6 4-6-3zM28 12q8-3 14 1l-2 8-8 1zM44 22q6-2 10 2l-2 8-6 2-3-6zM24 28l6 2-2 8-5-3z"/><circle class="a" cx="36" cy="17" r="2.6"/><circle class="sa ln ping" cx="36" cy="17" r="3" style="stroke-width:1.2"/><circle class="a" cx="50" cy="29" r="2"/><circle class="sa ln ping d2" cx="50" cy="29" r="3" style="stroke-width:1.2"/><circle class="a" cx="14" cy="18" r="2"/><circle class="sa ln ping d3" cx="14" cy="18" r="3" style="stroke-width:1.2"/>',
   };
   // ZeeT's typing bubble + voice-note reply is HTML rather than SVG.
   const CHAT = '<span class="skin-ic skin-chat-ic" aria-hidden="true"><span class="cb a"><i></i><i></i><i></i></span><span class="cb b"><b></b><b></b><b></b><b></b></span></span>';
@@ -78,6 +79,7 @@
   .skin-ic .vb{transform-box:view-box}
   .skin-ic .rake{stroke-dasharray:6 3;animation:sk-dash 4s linear infinite}
   .skin-ic .dangle{animation:sk-dangle 3s ease-in-out infinite}
+  .skin-ic .ping{animation:sk-ping 2s ease-out infinite}
   .skin-ic .fall{animation:sk-fall 3.4s ease-in infinite}
   @keyframes sk-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
   @keyframes sk-spin{to{transform:rotate(360deg)}}
@@ -101,6 +103,7 @@
   @keyframes sk-tw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
   @keyframes sk-glide{0%,10%{transform:translateX(0)}45%,60%{transform:translateX(34px)}95%,100%{transform:translateX(0)}}
   @keyframes sk-dangle{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
+  @keyframes sk-ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(3.2);opacity:0}}
   @keyframes sk-fall{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(6px,14px) rotate(160deg);opacity:0}}
   @media (prefers-reduced-motion:reduce){.skin-ic *{animation:none!important}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);

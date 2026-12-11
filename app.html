@@ -225,6 +225,7 @@
       spider(){S.w=[];S.k=[];let y=90*dpr;while(y<H-30*dpr){let xx=24*dpr;while(xx<W-60*dpr){const w=(18+R()*60)*dpr;
           const key=R()<.08;if(key)S.k.push(S.w.length);S.w.push({x:xx,y,w,key,hit:0});xx+=w+10*dpr;}y+=28*dpr;}
         S.sp={x:W*.5,y:H*.5,a:0,tg:null};S.tr=[];},
+      threat(){S.pg=[];S.scan=0;},
       chat(){S.b=Array.from({length:Math.max(8,Math.min(16,W*H/90000|0))},()=>chatB(true));},
       ghost(){S.g=Array.from({length:10},()=>({x:R()*W,y:R()*H,s:(16+R()*22)*dpr,sp:(.2+R()*.5)*dpr*(R()<.5?1:-1),ph:R()*6.28}));},
     };
@@ -350,6 +351,15 @@
           x.beginPath();x.moveTo(0,0);x.lineTo(sd*c*8*dpr,sn*8*dpr-4*dpr);x.lineTo(sd*c*15*dpr,sn*15*dpr+(i-1.5)*2*dpr);x.stroke();}
         x.fillStyle='#191b1e';x.strokeStyle=ca;x.lineWidth=1.2*dpr;x.beginPath();x.ellipse(0,5*dpr,5*dpr,6.5*dpr,0,0,7);x.fill();x.stroke();
         x.beginPath();x.arc(0,-4*dpr,3.5*dpr,0,7);x.fill();x.stroke();x.restore();x.globalAlpha=1;},
+      // threat (CAK3Dmap): a dark map grid, event pings flaring up around the world, a scan line sweeping across.
+      threat(){x.strokeStyle=hx(cb,.06);x.lineWidth=dpr;const gs=48*dpr;
+        for(let gx=0;gx<W;gx+=gs){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke();}for(let gy=0;gy<H;gy+=gs){x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke();}
+        if(R()<.045)S.pg.push({x:R()*W,y:H*(.1+R()*.8),r:0,hot:R()<.55});
+        for(let i=S.pg.length-1;i>=0;i--){const p=S.pg[i];p.r+=.55*dpr;const a=1-p.r/(70*dpr);if(a<=0){S.pg.splice(i,1);continue;}const c=p.hot?ca:cb;
+          x.globalAlpha=a*.5;x.strokeStyle=c;x.lineWidth=1.5*dpr;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.stroke();
+          x.globalAlpha=a*.9;x.fillStyle=c;x.beginPath();x.arc(p.x,p.y,2.5*dpr,0,7);x.fill();}
+        S.scan=(S.scan+1.2*dpr)%W;const g=x.createLinearGradient(S.scan-80*dpr,0,S.scan,0);g.addColorStop(0,hx(cb,0));g.addColorStop(1,hx(cb,.12));
+        x.globalAlpha=1;x.fillStyle=g;x.fillRect(S.scan-80*dpr,0,80*dpr,H);x.fillStyle=hx(cb,.35);x.fillRect(S.scan,0,1.5*dpr,H);},
       // chat (ZeeT): message bubbles drift up the screen — some typing, some text,
       // some voice notes — over two soft voice waves along the bottom.
       chat(){x.lineWidth=2*dpr;
