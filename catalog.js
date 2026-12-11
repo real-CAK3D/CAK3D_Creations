@@ -30,7 +30,7 @@
   ];
 
   const CATMAP = {
-    'Flocked Up': 'rf', 'Flying Flocks': 'rf', 'What the Flock!': 'rf', 'MaurCAK3D': 'rf', 'wtBLEep': 'rf', 'Spac3-Gh0st': 'rf', 'Hu-Motian': 'rf', 'CAK3Dvision': 'rf',
+    'Flocked Up': 'rf', 'Flying Flocks': 'rf', 'What the Flock!': 'rf', 'MaurCAK3D': 'rf', 'wtBLEep': 'rf', 'Spac3-Gh0st': 'rf', 'Hu-Motian': 'rf', 'CAK3Dvision': 'rf', 'CAK3Dmap': 'rf',
     'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools', 'Arachnotes': 'tools',
     'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play', 'ZeeT Chat': 'play',
     'Foldman': 'media', 'Classipod': 'media', 'NostalgiaVue': 'media', 'The Corner Chronicle': 'media',
@@ -122,6 +122,13 @@
       feats: ['<b>Live layers</b> — flights, ships, satellites, weather radar, quakes, fires and public cameras', '<b>Click-to-track</b> anything, ride along in cockpit view, and reskin the world as FLIR, NVG or CRT', '<b>SDR support</b> — plot what your own radio picks up', '<b>Phone access over Tailscale</b> with private HTTPS, mic and voice included', '<b>API usage dashboard</b> with daily and monthly caps that hard-stop calls before they get billed', '<b>Windows launcher</b> — Start / Stop desktop icons, no console window'],
       long: 'CAK3Dvision is CAK3D\'s build of God\'s Eye View, the open-source live 3D globe that fuses public signals (flight transponders, ship beacons, orbital data, weather and public cameras) into one explorable picture. This build is set up to live on a home PC and be used from a phone: private HTTPS over Tailscale, a usage dashboard that keeps every API key under its quota, and one-click Windows start and stop icons. God\'s Eye View is a trademark of Metaversity LLC; this build is based on bilawalsidhu/gods-eye-view.',
       links: [{ t: 'Release', u: R + 'CAK3Dvision/releases/latest', go: 1 }, { t: 'Original', u: 'https://github.com/bilawalsidhu/gods-eye-view' }, { t: 'Source', u: R + 'CAK3Dvision' }] },
+
+    { name: 'CAK3Dmap', k: 'THREAT MAP · OSINT', pf: ['web'], th: { a: '#ff4d4d', b: '#4d9fff' }, motif: 'threat',
+      desc: 'A live world map of breaking events — conflicts, protests and disasters plotted as they happen, colour-coded by threat level, with country intel and military bases one click away.',
+      use: 'Open the map and watch the world update: filter the event feed, click any country for its current and historical conflicts, toggle the heatmap, or let auto-pan sweep the globe.',
+      feats: ['<b>Real-time events</b> plotted on a dark Mapbox map with threat-level colours', '<b>Event feed</b> filtered by category and threat level, with clustering and a heatmap', '<b>Country intel</b> — current and historical conflicts with cited sources', '<b>Military bases layer</b> — US and NATO installations worldwide', '<b>Intel dossiers</b> and keyword or region alerts', '<b>Auto-pan</b> across the globe'],
+      long: 'CAK3Dmap is an open-source intelligence command center: a real-time map of security events, geopolitical developments and threat indicators. Click a country for its conflict history and what is happening now, research any actor into a dossier, and set alerts for the regions and keywords you care about. It is CAK3D\'s deployment of the open-source Global Threat Map by unicodeveloper.',
+      links: [{ t: 'Open', u: 'https://cak3dmap.vercel.app', go: 1 }, { t: 'Source', u: R + 'CAK3Dmap' }] },
 
     { name: 'NostalgiaVue', k: 'RETRO · MEDIA', pf: ['web', 'windows'], th: { a: '#63ff6e', b: '#ffd23f' }, motif: 'tv',
       desc: 'A 1980s–2000s TV set in your browser — remote, channel guide, static and 770+ channels surfing archive.org, YouTube and your own clips.',
@@ -270,7 +277,7 @@
   const SKINMAP = {
     'Flocked Up': 'subghz', 'Flying Flocks': 'flock', 'What the Flock!': 'radar', 'MaurCAK3D': 'wifi', 'wtBLEep': 'node',
     'Shelf & Stock': 'jar', 'Home Inventory': 'boxes', 'MapPI3': 'map', 'Foldman': 'fold', 'Classipod': 'wheel',
-    'GTA-Watch': 'watch', 'Hu-Motian': 'sensor', 'CAK3Dvision': 'globe', 'NostalgiaVue': 'tv', 'Spac3-Gh0st': 'ghost',
+    'GTA-Watch': 'watch', 'Hu-Motian': 'sensor', 'CAK3Dvision': 'globe', 'CAK3Dmap': 'threat', 'NostalgiaVue': 'tv', 'Spac3-Gh0st': 'ghost',
     'TorqueClock': 'gauge', 'Cell-u-Lure': 'phones', 'Platform of Things': 'cube', 'Tiny Truck': 'truck', '3D PC': 'monitor',
     'The Corner Chronicle': 'paper', 'NeuroLab': 'pulse', 'Scanimal': 'pet', 'Pokédex': 'ball', 'ZeeT Chat': 'chat',
     'CYD Buddy': 'eyes', 'Sullivan Connect': 'wrench', 'CAK3D-Creations Shop': 'bag', 'Onstell': 'kvm', 'CAK3DBot': 'bot',
