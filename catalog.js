@@ -31,10 +31,10 @@
 
   const CATMAP = {
     'Flocked Up': 'rf', 'Flying Flocks': 'rf', 'What the Flock!': 'rf', 'MaurCAK3D': 'rf', 'wtBLEep': 'rf', 'Spac3-Gh0st': 'rf', 'Hu-Motian': 'rf', 'CAK3Dvision': 'rf', 'CAK3Dmap': 'rf',
-    'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools', 'Arachnotes': 'tools',
+    'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools', 'Arachnotes': 'tools', 'AlarmMEing': 'tools', 'CAK3D360': 'tools',
     'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play', 'ZeeT Chat': 'play',
     'Foldman': 'media', 'Classipod': 'media', 'NostalgiaVue': 'media', 'The Corner Chronicle': 'media',
-    'Platform of Things': 'world', 'CAK3Dhole': 'world', 'theZen': 'world', 'Tiny Truck': 'world', '3D PC': 'world', 'NeuroLab': 'world',
+    'Platform of Things': 'world', 'CAK3Dhole': 'world', 'theZen': 'world', 'Tiny Truck': 'world', '3D PC': 'world', 'NeuroLab': 'world', 'CAK3D Build': 'world',
     'CAK3D-Creations Shop': 'tools', 'Onstell': 'tools', 'CAK3DBot': 'tools', 'Inventory App': 'tools',
     'Sullivan Connect': 'tools', 'Sullivan Connect App': 'tools',
   };
@@ -240,6 +240,27 @@
       feats: ['<b>Full inventory and restock</b> system', '<b>Interactive "Team" point system</b>', '<b>Built for technicians</b> on the shop floor', 'Private bot — no public link'],
       links: [] },
 
+    { name: 'AlarmMEing', k: 'ALARMS · TWO-WEEK ROTATION', pf: ['android'], th: { a: '#b99bff', b: '#f2c14e' }, motif: 'wonder',
+      desc: 'An Android alarm clock built for every-other-week schedules — custody weeks, rotating shifts, A/B school weeks — that stock clock apps can\'t handle.',
+      use: 'Name your two weeks and set each alarm to ring on Week A, Week B or both. Plans changed? Swap this week with one tap and it switches back by itself.',
+      feats: ['<b>Two-week rotation</b> counted from a fixed date, so it never drifts at New Year', '<b>Swap this week or skip days</b> for holidays and changed plans', '<b>Calendar alarms</b> before events from any calendar synced to the phone', '<b>Two-week preview</b> of exactly what will ring each day, plus a home-screen widget', '<b>Your phone\'s own sounds</b>, five built-in ones or your own audio files', '<b>Back up and import</b> the whole schedule as one file'],
+      long: 'AlarmMEing is for weeks that do not all look the same. It is a real alarm clock — exact alarms that show over the lock screen, with a gentle volume ramp, snooze and auto-stop — built around a two-week rotation instead of a single repeating one. The look comes from Alice\'s Adventures in Wonderland: looking-glass panels, drifting pocket watches, tumbling cards and a grin that sometimes appears. Needs Android 8 or newer.',
+      links: [{ t: 'Download APK', u: R + 'AlarmMEing/releases/latest', go: 1, apk: 1 }, { t: 'Source', u: R + 'AlarmMEing' }] },
+
+    { name: 'CAK3D360', k: 'FAMILY · LIVE MAP', pf: ['web', 'android'], th: { a: '#8f74ff', b: '#ff5c8a' }, motif: 'family',
+      desc: 'A free, private family locator — live GPS, places with arrive and leave alerts, SOS, chat, and voice and video calls, on phones, tablets and PCs.',
+      use: 'Make a circle, invite the family with a link or QR code, and see everyone on one live map. Get a ping when someone gets home, and hold the SOS button if something is wrong.',
+      feats: ['<b>Live map</b> with battery, speed and last seen, in five map styles', '<b>Places</b> — arrive and leave alerts for home, school, work and more', '<b>SOS</b> that alerts your circles with your live location', '<b>Chat and calls</b> — group chat, private messages, voice and video', '<b>History trails</b> that delete themselves after 30 days', '<b>Pause sharing</b> whenever you want'],
+      long: 'CAK3D360 keeps a family on one map without a subscription. It installs from the browser on iPhone, Android, tablets and PCs. On iPhone it shares your location while it is open; on Android there is also an app, found in Settings on the site, that keeps sharing with the screen off. Circles are invite-only, so people only see each other once they have joined the same one.',
+      links: [{ t: 'Open', u: 'https://cak3d360.vercel.app', go: 1 }, { t: 'Source', u: R + 'CAK3D360' }] },
+
+    { name: 'CAK3D Build', k: 'ISOMETRIC · MACHINES', pf: ['web'], th: { a: '#e9dcc0', b: '#ff8a4c' }, motif: 'iso',
+      desc: 'Ideas, built as machines — a gallery of interactive isometric figures you hover, drag and type to work, including my own ESP32 multi-radio handheld. Made with Ryan\'s Anatomy skill.',
+      use: 'Open a figure and work it: take the lid off the handheld, press the button and watch the current flow, drop a quarter in the arcade cabinet.',
+      feats: ['<b>Multi-radio handheld</b> — my ESP32 box, opened up; click a radio to trace its power, coax and antenna', '<b>Wall boards, power and fan</b> views of the same build', '<b>Working machines</b> — arcade cabinet, desk computer, dial indicator, rocket engine and more', '<b>Light and dark</b> versions, with printable PDFs for some', 'The other figures come from the open-source Anatomy project by wheresryan22 (MIT)'],
+      long: 'CAK3D Build explains things by turning them into little machines. The centrepiece is the multi-radio handheld: three ESP32-C5 boards, a CC1101, a Meshtastic S3 and an S3 Sense camera in one box, drawn part by part so you can see how it goes together. The gallery is built on Anatomy, an open-source skill for drawing interactive isometric figures, and shows its example machines too.',
+      links: [{ t: 'Open', u: 'https://cak3dbuild.vercel.app', go: 1 }, { t: 'Source', u: R + 'anatomy' }] },
+
     // ---- in the workshop ----
     { name: 'CAK3D-Creations Shop', k: 'STORE · E-COMMERCE', pf: ['web'], th: { a: '#e9b949', b: '#8fbf6a' }, motif: 'dots', wip: true,
       desc: 'The CAK3D-Creations storefront — the business side of the workshop, being built into an online shop for CAK3D builds and gear.',
@@ -282,6 +303,7 @@
     'The Corner Chronicle': 'paper', 'NeuroLab': 'pulse', 'Scanimal': 'pet', 'Pokédex': 'ball', 'ZeeT Chat': 'chat',
     'CYD Buddy': 'eyes', 'Sullivan Connect': 'wrench', 'CAK3D-Creations Shop': 'bag', 'Onstell': 'kvm', 'CAK3DBot': 'bot',
     'Inventory App': 'clipboard', 'Arachnotes': 'spider', 'Sullivan Connect App': 'team', 'CAK3Dhole': 'hole', 'theZen': 'zen',
+    'AlarmMEing': 'alarm', 'CAK3D360': 'family', 'CAK3D Build': 'iso',
   };
 
   // Stable URL slug for a build's own page (app.html?id=slug).
