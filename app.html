@@ -226,6 +226,11 @@
           const key=R()<.08;if(key)S.k.push(S.w.length);S.w.push({x:xx,y,w,key,hit:0});xx+=w+10*dpr;}y+=28*dpr;}
         S.sp={x:W*.5,y:H*.5,a:0,tg:null};S.tr=[];},
       threat(){S.pg=[];S.scan=0;},
+      wonder(){S.o=Array.from({length:Math.max(10,Math.min(20,W*H/80000|0))},(_,i)=>({x:R()*W,y:R()*H,s:(15+R()*17)*dpr,sp:(.15+R()*.35)*dpr,rot:R()*6.28,vr:(R()-.5)*.012,k:i%5<3?0:1,red:R()<.5,dir:R()<.3?-1:1,ph:R()*6.28}));},
+      family(){const n=Math.max(5,Math.min(9,W/(150*dpr)|0)),col=[ca,cb,'#f472b6','#facc15','#34d399'];
+        S.h=Array.from({length:3},(_,i)=>({x:W*(.18+i*.32),y:H*(.3+R()*.5),r:(60+R()*40)*dpr,f:0}));
+        S.m=Array.from({length:n},(_,i)=>({x:R()*W,y:R()*H,c:col[i%5],tg:S.h[i%3],w:0,tr:[]}));},
+      iso(){const u=46*dpr;S.u=u;S.b=[];for(let r=0;r*u*.5<H+u*2;r++)for(let c=0;c*u*1.732<W+u*2;c++)if(R()<.12)S.b.push({x:(c+(r%2)*.5)*u*1.732,y:r*u*.5,h:.35+R()*.9,ph:R()*6.28,hot:R()<.18});},
       chat(){S.b=Array.from({length:Math.max(8,Math.min(16,W*H/90000|0))},()=>chatB(true));},
       ghost(){S.g=Array.from({length:10},()=>({x:R()*W,y:R()*H,s:(16+R()*22)*dpr,sp:(.2+R()*.5)*dpr*(R()<.5?1:-1),ph:R()*6.28}));},
     };
@@ -360,6 +365,31 @@
           x.globalAlpha=a*.9;x.fillStyle=c;x.beginPath();x.arc(p.x,p.y,2.5*dpr,0,7);x.fill();}
         S.scan=(S.scan+1.2*dpr)%W;const g=x.createLinearGradient(S.scan-80*dpr,0,S.scan,0);g.addColorStop(0,hx(cb,0));g.addColorStop(1,hx(cb,.12));
         x.globalAlpha=1;x.fillStyle=g;x.fillRect(S.scan-80*dpr,0,80*dpr,H);x.fillStyle=hx(cb,.35);x.fillRect(S.scan,0,1.5*dpr,H);},
+      // wonder (AlarmMEing): pocket watches (some running backwards) and playing cards tumbling down the rabbit hole.
+      wonder(){for(const o of S.o){o.y+=o.sp;o.rot+=o.vr;if(o.y>H+o.s*2){o.y=-o.s*2;o.x=R()*W;}
+          x.save();x.translate(o.x+Math.sin(t+o.ph)*10*dpr,o.y);x.lineWidth=1.4*dpr;
+          if(o.k===0){x.rotate(Math.sin(t*.8+o.ph)*.25);x.globalAlpha=.3;x.strokeStyle=cb;
+            x.beginPath();x.arc(0,0,o.s,0,7);x.stroke();x.beginPath();x.arc(0,-o.s*1.25,o.s*.2,0,7);x.stroke();
+            for(let i=0;i<12;i++){const an=i/12*6.283;x.beginPath();x.moveTo(Math.cos(an)*o.s*.8,Math.sin(an)*o.s*.8);x.lineTo(Math.cos(an)*o.s*.9,Math.sin(an)*o.s*.9);x.stroke();}
+            x.globalAlpha=.5;x.strokeStyle=ca;const m=(t*.9+o.ph)*o.dir,hh=m/12;x.beginPath();x.moveTo(Math.sin(m)*o.s*.7,-Math.cos(m)*o.s*.7);x.lineTo(0,0);x.lineTo(Math.sin(hh)*o.s*.45,-Math.cos(hh)*o.s*.45);x.stroke();}
+          else{x.rotate(o.rot);x.scale(Math.max(.12,Math.abs(Math.cos(t*.7+o.ph))),1);x.globalAlpha=.22;x.fillStyle='#f5efe2';x.fillRect(-o.s*.6,-o.s*.85,o.s*1.2,o.s*1.7);
+            x.globalAlpha=.6;x.fillStyle=o.red?'#e0526a':'#1b1626';x.font=(o.s)+'px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(o.red?'\u2665':'\u2660',0,0);}
+          x.restore();}x.globalAlpha=1;},
+      // family (CAK3D360): people wander a dark street map and each place's ring lights up when one arrives.
+      family(){x.strokeStyle=hx(ca,.055);x.lineWidth=5*dpr;const gs=110*dpr;
+        for(let g=gs/2;g<W+H*.3;g+=gs){x.beginPath();x.moveTo(g,0);x.lineTo(g-H*.3,H);x.stroke();}for(let g=gs/2;g<H;g+=gs){x.beginPath();x.moveTo(0,g);x.lineTo(W,g+20*dpr);x.stroke();}
+        for(const h of S.h){h.f*=.985;x.globalAlpha=.1+h.f*.3;x.fillStyle=hx(ca,.35);x.strokeStyle=ca;x.lineWidth=1.4*dpr;x.setLineDash([7*dpr,6*dpr]);x.beginPath();x.arc(h.x,h.y,h.r,0,7);x.fill();x.globalAlpha=.3+h.f*.5;x.stroke();x.setLineDash([]);
+          if(h.f>.02){x.globalAlpha=h.f*.5;x.beginPath();x.arc(h.x,h.y,h.r*(2-h.f),0,7);x.stroke();}}
+        for(const m of S.m){if(m.w>0)m.w--;else{const dx=m.tg.x-m.x,dy=m.tg.y-m.y,d=Math.hypot(dx,dy);
+            if(d<m.tg.r*.45){m.tg.f=1;m.w=160+R()*200|0;m.tg=S.h[R()*S.h.length|0];}else{const v=.75*dpr;m.x+=dx/d*v+Math.sin(t*1.3+m.y*.01)*.35*dpr;m.y+=dy/d*v;if(!m.tr.length||Math.hypot(m.x-m.tr[m.tr.length-1].x,m.y-m.tr[m.tr.length-1].y)>9*dpr){m.tr.push({x:m.x,y:m.y});if(m.tr.length>26)m.tr.shift();}}}
+          x.fillStyle=m.c;m.tr.forEach((p,i)=>{x.globalAlpha=i/26*.35;x.beginPath();x.arc(p.x,p.y,1.8*dpr,0,7);x.fill();});
+          x.globalAlpha=.16;x.beginPath();x.arc(m.x,m.y,(13+Math.sin(t*3+m.x*.01)*3)*dpr,0,7);x.fill();
+          x.globalAlpha=.75;x.beginPath();x.arc(m.x,m.y,6*dpr,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.6*dpr;x.stroke();}x.globalAlpha=1;},
+      // iso (CAK3D Build): isometric blocks lifting off the bench and settling back, like a machine coming apart.
+      iso(){const u=S.u,w=u*.866*.94,q=u*.5*.94;for(const b of S.b){const l=Math.max(0,Math.sin(t*.6+b.ph))*u*.5,y=b.y-l,h=b.h*u,c=b.hot?cb:ca,al=b.hot?.22:.1;
+          x.globalAlpha=al*.25;x.strokeStyle=c;x.lineWidth=dpr;x.beginPath();x.moveTo(b.x,b.y-q+h);x.lineTo(b.x+w,b.y+h);x.lineTo(b.x,b.y+q+h);x.lineTo(b.x-w,b.y+h);x.closePath();x.stroke();
+          x.fillStyle=c;for(const [pts,f] of [[[[0,-q],[w,0],[0,q],[-w,0]],.85],[[[-w,0],[0,q],[0,q+h],[-w,h]],.5],[[[w,0],[0,q],[0,q+h],[w,h]],.28]]){
+            x.globalAlpha=al*f;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(b.x+p[0],y+p[1]):x.moveTo(b.x+p[0],y+p[1]));x.closePath();x.fill();x.globalAlpha=al;x.stroke();}}x.globalAlpha=1;},
       // chat (ZeeT): message bubbles drift up the screen — some typing, some text,
       // some voice notes — over two soft voice waves along the bottom.
       chat(){x.lineWidth=2*dpr;
