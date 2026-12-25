@@ -103,20 +103,20 @@ initMetadataForClass(AbstractCollection, 'AbstractCollection', VOID, VOID, [Coll
 initMetadataForClass(AbstractMutableCollection, 'AbstractMutableCollection', VOID, AbstractCollection, [MutableIterable, Collection]);
 initMetadataForClass(IteratorImpl, 'IteratorImpl');
 initMetadataForClass(ListIteratorImpl, 'ListIteratorImpl', VOID, IteratorImpl);
-initMetadataForClass(AbstractMutableList, 'AbstractMutableList', VOID, AbstractMutableCollection, [Collection, KtList, MutableIterable]);
+initMetadataForClass(AbstractMutableList, 'AbstractMutableList', VOID, AbstractMutableCollection, [KtList, MutableIterable, Collection]);
 initMetadataForClass(AbstractMap, 'AbstractMap', VOID, VOID, [KtMap]);
 initMetadataForClass(AbstractMutableMap, 'AbstractMutableMap', VOID, AbstractMap, [KtMap]);
-initMetadataForClass(AbstractMutableSet, 'AbstractMutableSet', VOID, AbstractMutableCollection, [Collection, MutableIterable, KtSet]);
+initMetadataForClass(AbstractMutableSet, 'AbstractMutableSet', VOID, AbstractMutableCollection, [KtSet, MutableIterable, Collection]);
 initMetadataForCompanion(Companion_1);
 initMetadataForInterface(RandomAccess, 'RandomAccess');
-initMetadataForClass(ArrayList, 'ArrayList', ArrayList_init_$Create$, AbstractMutableList, [Collection, KtList, MutableIterable, RandomAccess]);
+initMetadataForClass(ArrayList, 'ArrayList', ArrayList_init_$Create$, AbstractMutableList, [KtList, MutableIterable, Collection, RandomAccess]);
 initMetadataForClass(HashMap, 'HashMap', HashMap_init_$Create$, AbstractMutableMap, [KtMap]);
-initMetadataForClass(HashMapKeys, 'HashMapKeys', VOID, AbstractMutableSet, [Collection, MutableIterable, KtSet]);
-initMetadataForClass(HashMapEntrySetBase, 'HashMapEntrySetBase', VOID, AbstractMutableSet, [Collection, MutableIterable, KtSet]);
+initMetadataForClass(HashMapKeys, 'HashMapKeys', VOID, AbstractMutableSet, [KtSet, MutableIterable, Collection]);
+initMetadataForClass(HashMapEntrySetBase, 'HashMapEntrySetBase', VOID, AbstractMutableSet, [KtSet, MutableIterable, Collection]);
 initMetadataForClass(HashMapEntrySet, 'HashMapEntrySet', VOID, HashMapEntrySetBase);
 initMetadataForClass(HashMapKeysDefault$iterator$1);
 initMetadataForClass(HashMapKeysDefault, 'HashMapKeysDefault', VOID, AbstractMutableSet);
-initMetadataForClass(HashSet, 'HashSet', HashSet_init_$Create$, AbstractMutableSet, [Collection, MutableIterable, KtSet]);
+initMetadataForClass(HashSet, 'HashSet', HashSet_init_$Create$, AbstractMutableSet, [KtSet, MutableIterable, Collection]);
 initMetadataForCompanion(Companion_2);
 initMetadataForClass(Itr, 'Itr');
 initMetadataForClass(KeysItr, 'KeysItr', VOID, Itr);
@@ -160,7 +160,7 @@ function containsAllEntries(m) {
 initMetadataForInterface(InternalMap, 'InternalMap');
 initMetadataForClass(InternalHashMap, 'InternalHashMap', InternalHashMap_init_$Create$, VOID, [InternalMap]);
 initMetadataForClass(LinkedHashMap, 'LinkedHashMap', LinkedHashMap_init_$Create$, HashMap, [KtMap]);
-initMetadataForClass(LinkedHashSet, 'LinkedHashSet', LinkedHashSet_init_$Create$, HashSet, [Collection, MutableIterable, KtSet]);
+initMetadataForClass(LinkedHashSet, 'LinkedHashSet', LinkedHashSet_init_$Create$, HashSet, [KtSet, MutableIterable, Collection]);
 initMetadataForClass(Exception, 'Exception', Exception_init_$Create$, Error);
 initMetadataForClass(RuntimeException, 'RuntimeException', RuntimeException_init_$Create$, Exception);
 initMetadataForClass(UnsupportedOperationException, 'UnsupportedOperationException', UnsupportedOperationException_init_$Create$, RuntimeException);
@@ -9557,7 +9557,7 @@ function photo($this, c, w, h, t) {
   var tmp0_elvis_lhs = $this.e1a_1;
   var tmp;
   if (tmp0_elvis_lhs == null) {
-    return $this.wn(c, 'Add a picture in Nightglow', w, h * 0.66);
+    return $this.wn(c, 'Add a picture in CAK3D-AOD', w, h * 0.66);
   } else {
     tmp = tmp0_elvis_lhs;
   }
@@ -9602,7 +9602,7 @@ function video($this, c, w, h) {
     var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.z1a_1;
     cover($this, c, b, w, h, 1.0, 0.5, 0.5, tmp, tmp2_elvis_lhs == null ? 0 : tmp2_elvis_lhs);
   } else {
-    $this.wn(c, $this.f1a_1 == null ? 'Add a video in Nightglow' : '', w, h * 0.66);
+    $this.wn(c, $this.f1a_1 == null ? 'Add a video in CAK3D-AOD' : '', w, h * 0.66);
   }
 }
 function Companion_12() {
@@ -10543,9 +10543,9 @@ function dock($this, c, w, h, t) {
   c.gl(56.0, m - 10, 9.0, $this.hl_1);
   $this.sl(-16251378);
   c.gl(60.0, m - 13, 7.0, $this.hl_1);
-  $this.xw(c, 'Nightglow', 80.0, m, 26.0, -3619632, 300.0, Companion_getInstance_15().tn_1, Align_LEFT_getInstance());
+  $this.xw(c, 'CAK3D-AOD', 80.0, m, 26.0, -3619632, 300.0, Companion_getInstance_15().tn_1, Align_LEFT_getInstance());
   if (w > 800) {
-    $this.xw(c, 'File    Edit    View', 230.0, m, 25.0, -6251348, 300.0, Companion_getInstance_15().sn_1, Align_LEFT_getInstance());
+    $this.xw(c, 'File    Edit    View', 262.0, m, 25.0, -6251348, 300.0, Companion_getInstance_15().sn_1, Align_LEFT_getInstance());
   }
   $this.xw(c, '' + $this.ab_1.mr_1 + '%    ' + day($this, 'EEE MMM d') + '    ' + clock12($this), w - 30, m, 25.0, -3619632, 460.0, Companion_getInstance_15().sn_1, Align_RIGHT_getInstance());
   // Inline function 'kotlin.math.min' call
@@ -10754,7 +10754,7 @@ function terminal($this, c, w, h, t) {
   glass($this, c, l, tt, l + wide, tt + th, 16.0, 396298, 0.95, -13281206);
   $this.sl(-15523557);
   c.jr(l + 2, tt + 2, l + wide - 2, tt + 46, 15.0, 15.0, $this.hl_1);
-  $this.xn(c, 'nightglow: ~', l + wide / 2, tt + 33, 24.0, -7690086, 400.0, $this.t1a_1);
+  $this.xn(c, 'cak3d-aod: ~', l + wide / 2, tt + 33, 24.0, -7690086, 400.0, $this.t1a_1);
   $this.ql(-7690086, 3.0);
   c.dl(l + wide - 38, tt + 17, l + wide - 24, tt + 31, $this.hl_1);
   c.dl(l + wide - 38, tt + 31, l + wide - 24, tt + 17, $this.hl_1);
@@ -11597,7 +11597,7 @@ protoOf(Painter).g1e = function () {
   if (this.k1c_1.s1g() && !(wx == null)) {
     l.e('' + wx.o13_1 + '\xB0  ' + wx.n13_1);
   } else if ((this.q1c_1 === 4 || this.k1c_1.m1e() === 1) && Weather_getInstance().r1g(this.j1c_1) == null) {
-    l.e('Set your city in Nightglow');
+    l.e('Set your city in CAK3D-AOD');
   }
   if (this.k1c_1.u1g() && !(this.q1c_1 === 25)) {
     var tmp3_safe_receiver = Phone_instance.t1g(this.j1c_1);
@@ -19141,8 +19141,8 @@ function main() {
   var tmp_6 = to('logo', main$lambda_0(ctx));
   var tmp_7 = to('picture', main$lambda_1);
   var tmp_8 = to('power', main$lambda_2(ctx));
-  tmp$ret$0.Nightglow = obj([tmp, tmp_4, tmp_5, tmp_6, tmp_7, tmp_8, to('start', main$lambda_3(ctx))]);
-  window.dispatchEvent(new Event('nightglow'));
+  tmp$ret$0.Aod = obj([tmp, tmp_4, tmp_5, tmp_6, tmp_7, tmp_8, to('start', main$lambda_3(ctx))]);
+  window.dispatchEvent(new Event('aod'));
 }
 function main$lambda($ctx) {
   return function (s) {
@@ -19784,4 +19784,4 @@ Phone_instance = new Phone();
 //endregion
 mainWrapper();
 
-//# sourceMappingURL=nightglow.mjs.map
+//# sourceMappingURL=cak3d-aod.mjs.map

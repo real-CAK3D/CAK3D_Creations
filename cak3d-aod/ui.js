@@ -13,11 +13,11 @@ async function usePicture(kind, blob) {
     try { await new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = no; setTimeout(no, 15000); v.load(); }); } catch (e) { URL.revokeObjectURL(v.src); throw e; }
     if (urls.video) URL.revokeObjectURL(urls.video); urls.video = v.src;
     const k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
-    Nightglow.picture(kind, v, Math.round(v.videoWidth * k), Math.round(v.videoHeight * k));
+    Aod.picture(kind, v, Math.round(v.videoWidth * k), Math.round(v.videoHeight * k));
   } else {
     const i = await createImageBitmap(blob), k = Math.min(1, (kind === 'photo' ? 1600 : 600) / Math.max(i.width, i.height));
     const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(i.width * k)); c.height = Math.max(1, Math.round(i.height * k));
-    c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); i.close(); Nightglow.picture(kind, c, c.width, c.height);
+    c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); i.close(); Aod.picture(kind, c, c.width, c.height);
   }
 }
 
@@ -39,7 +39,7 @@ async function awake() {
 
 let hide;
 function controls() { bar.classList.add('on'); clearTimeout(hide); hide = setTimeout(() => bar.classList.remove('on'), 3500); }
-function step(by) { const l = Nightglow.scenes.map(s => s.id), at = l.indexOf(show.scene()); pick(l[(at + by + l.length) % l.length]); }
+function step(by) { const l = Aod.scenes.map(s => s.id), at = l.indexOf(show.scene()); pick(l[(at + by + l.length) % l.length]); }
 function pick(id) { show.pick(id); marks(); }
 function marks() { const s = show.scene(), auto = show.auto(); $('#auto').checked = auto; all('.card').forEach(b => b.setAttribute('aria-pressed', !auto && +b.dataset.id === s)); }
 
@@ -69,7 +69,7 @@ function tab(t) { all('#tabs button').forEach(b => b.setAttribute('aria-selected
 
 function gallery() {
   const box = $('#gallery'); if (box.children.length) return;
-  const groups = {}; for (const s of Nightglow.scenes) (groups[s.group] ||= []).push(s);
+  const groups = {}; for (const s of Aod.scenes) (groups[s.group] ||= []).push(s);
   const todo = [];
   for (const g in groups) { const h = document.createElement('h2'); h.textContent = g; const set = document.createElement('div'); set.className = 'set'; box.append(h, set);
     for (const s of groups[g]) { const b = document.createElement('button'); b.className = 'card'; b.dataset.id = s.id; b.title = s.about; const c = document.createElement('canvas'); c.width = 240; c.height = 320; const n = document.createElement('span'); n.textContent = s.name; b.append(c, n); b.onclick = () => pick(s.id); set.append(b); todo.push([s.id, c]); } }
@@ -77,7 +77,7 @@ function gallery() {
 }
 
 function settings() {
-  for (const s of all('select[data-l]')) Nightglow.lists[s.dataset.l].forEach((n, i) => s.add(new Option(n, i)));
+  for (const s of all('select[data-l]')) Aod.lists[s.dataset.l].forEach((n, i) => s.add(new Option(n, i)));
   for (const e of all('[data-k]')) { const { k, d = '0' } = e.dataset, v = show.get(k, d);
     if (e.type === 'checkbox') e.checked = v === 'true'; else e.value = v;
     e.addEventListener(e.type === 'range' || e.tagName === 'TEXTAREA' ? 'input' : 'change', () => { show.set(k, String(e.type === 'checkbox' ? e.checked : e.value)); if (k === 'awake') awake(); }); }
@@ -89,9 +89,9 @@ function settings() {
     store('readonly', s => s.count(kind)).then(n => { rm.hidden = !n; }, () => { rm.hidden = true; });
     input.onchange = async () => { const f = input.files[0]; input.value = ''; if (!f) return; if (f.size > 200e6) { say('That file is over 200 MB. Try a shorter one.'); return; } say('Loading…');
       try { await usePicture(kind, f); } catch { say("This browser can't open that file."); return; }
-      show.set('filesAt', String(Date.now())); rm.hidden = false; if (kind !== 'sticker') pick(Nightglow.scenes.find(s => s.name === (kind === 'photo' ? 'My photo' : 'My video')).id);
+      show.set('filesAt', String(Date.now())); rm.hidden = false; if (kind !== 'sticker') pick(Aod.scenes.find(s => s.name === (kind === 'photo' ? 'My photo' : 'My video')).id);
       try { await store('readwrite', s => s.put(f, kind)); say('Added.'); } catch { say("Showing it now, but there wasn't room to keep it for next time."); } };
-    rm.onclick = async () => { await store('readwrite', s => s.delete(kind)).catch(() => {}); Nightglow.picture(kind, null, 0, 0); show.load(); rm.hidden = true; say('Removed.'); }; }
+    rm.onclick = async () => { await store('readwrite', s => s.delete(kind)).catch(() => {}); Aod.picture(kind, null, 0, 0); show.load(); rm.hidden = true; say('Removed.'); }; }
 }
 
 function installing() {
@@ -105,16 +105,16 @@ function installing() {
 }
 
 async function start() {
-  const ready = window.Nightglow ? 0 : new Promise(ok => addEventListener('nightglow', ok, { once: true }));
+  const ready = window.Aod ? 0 : new Promise(ok => addEventListener('aod', ok, { once: true }));
   installing(); tab('scenes');
   const logo = new Image(); logo.src = 'zeet_logo.webp';
-  const [, quotes] = await Promise.all([import('./nightglow.mjs'), fetch('quotes.txt').then(r => r.text()), logo.decode(), ready]);
-  Nightglow.quotes(quotes); Nightglow.logo(logo);
+  const [, quotes] = await Promise.all([import('./cak3d-aod.mjs'), fetch('quotes.txt').then(r => r.text()), logo.decode(), ready]);
+  Aod.quotes(quotes); Aod.logo(logo);
   let b; try { b = navigator.getBattery && await navigator.getBattery(); } catch { }
-  if (b) Nightglow.power(b.level, b.charging); else $('#batt').hidden = true;
+  if (b) Aod.power(b.level, b.charging); else $('#batt').hidden = true;
   await Promise.all(['photo', 'sticker', 'video'].map(async k => { try { const f = await store('readonly', s => s.get(k)); if (f) await usePicture(k, f); } catch { } }));
-  size(); show = Nightglow.start(canvas); window.show = show;
-  if (b) for (const n of ['levelchange', 'chargingchange']) b.addEventListener(n, () => { Nightglow.power(b.level, b.charging); show.load(); });
+  size(); show = Aod.start(canvas); window.show = show;
+  if (b) for (const n of ['levelchange', 'chargingchange']) b.addEventListener(n, () => { Aod.power(b.level, b.charging); show.load(); });
   settings(); touches(); controls(); awake();
   $('#open').onclick = () => toggle(sheet.hidden); $('#close').onclick = () => toggle(false); $('#prev').onclick = () => { step(-1); controls(); }; $('#next').onclick = () => { step(1); controls(); };
   const root = document.documentElement; if (root.requestFullscreen) $('#full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen().catch(() => {}); else $('#full').hidden = true;
@@ -122,5 +122,5 @@ async function start() {
   addEventListener('resize', size); document.addEventListener('visibilitychange', () => { show.hide(document.hidden); if (!document.hidden) awake(); });
   if (location.hash === '#install') { toggle(true); tab('install'); }
 }
-start().catch(e => { console.error(e); const o = $('#oops'); o.hidden = false; o.textContent = "Nightglow couldn't start. Check your connection, then reload the page."; });
+start().catch(e => { console.error(e); const o = $('#oops'); o.hidden = false; o.textContent = "CAK3D-AOD couldn't start. Check your connection, then reload the page."; });
 if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker?.register('sw.js').catch(() => {});

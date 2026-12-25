@@ -1,5 +1,10 @@
 {
   "functions": {
     "api/*.js": { "includeFiles": "catalog.js" }
-  }
+  },
+  "redirects": [
+    { "source": "/app.html", "has": [{ "type": "query", "key": "id", "value": "nightglow" }], "destination": "/app.html?id=cak3d-aod", "permanent": false },
+    { "source": "/nightglow", "destination": "/cak3d-aod/", "permanent": false },
+    { "source": "/nightglow/:path((?!sw\\.js$).*)", "destination": "/cak3d-aod/", "permanent": false }
+  ]
 }

@@ -31,7 +31,7 @@
 
   const CATMAP = {
     'Flocked Up': 'rf', 'Flying Flocks': 'rf', 'What the Flock!': 'rf', 'MaurCAK3D': 'rf', 'wtBLEep': 'rf', 'Spac3-Gh0st': 'rf', 'Hu-Motian': 'rf', 'CAK3Dvision': 'rf', 'CAK3Dmap': 'rf',
-    'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools', 'Arachnotes': 'tools', 'AlarmMEing': 'tools', 'Nightglow': 'tools', 'CAK3D360': 'tools',
+    'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools', 'Arachnotes': 'tools', 'AlarmMEing': 'tools', 'CAK3D-AOD': 'tools', 'CAK3D360': 'tools',
     'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play', 'ZeeT Chat': 'play',
     'Foldman': 'media', 'Classipod': 'media', 'NostalgiaVue': 'media', 'The Corner Chronicle': 'media',
     'Platform of Things': 'world', 'CAK3Dhole': 'world', 'theZen': 'world', 'Tiny Truck': 'world', '3D PC': 'world', 'NeuroLab': 'world', 'CAK3D Build': 'world',
@@ -247,16 +247,16 @@
       long: 'AlarmMEing is for weeks that do not all look the same. It is a real alarm clock — exact alarms that show over the lock screen, with a gentle volume ramp, snooze and auto-stop — built around a two-week rotation instead of a single repeating one. The look comes from Alice\'s Adventures in Wonderland: looking-glass panels, drifting pocket watches, tumbling cards and a grin that sometimes appears. Needs Android 8 or newer.',
       links: [{ t: 'Download APK', u: R + 'AlarmMEing/releases/latest', go: 1, apk: 1 }, { t: 'Source', u: R + 'AlarmMEing' }] },
 
-    { name: 'Nightglow', k: 'ALWAYS ON DISPLAY · LIVE WALLPAPER', pf: ['android', 'web'], th: { a: '#e07fa8', b: '#ffc98f' }, motif: 'beacon',
+    { name: 'CAK3D-AOD', k: 'ALWAYS ON DISPLAY · LIVE WALLPAPER', pf: ['android', 'web'], th: { a: '#e07fa8', b: '#ffc98f' }, motif: 'beacon',
       desc: 'An animated clock for a dark screen — a lighthouse, a cat that watches your finger, tiny arcade games and a valley that keeps real time, all drawn on black.',
       use: 'On Android it comes up when the screen turns off, and it can be your live wallpaper too. On anything else, add the web app to your home screen and leave it running on a stand or a desk.',
       feats: ['<b>32 scenes on Android, 29 on the web</b> — calm ones, ones you play with, retro games, desktops, and a few starring my other apps', '<b>Follows real life</b> — sunrise and sunset, the seasons and your local weather, each one optional', '<b>Eight clock styles</b>, ten fonts and your own tint', '<b>Your photos and videos</b> as scenes, kept on your device', '<b>Android only</b> — shows on the lock screen, live wallpapers, separate setups for a foldable\'s two screens, notification icons, app shortcuts and your face on dancing people', '<b>Easy on the battery</b> — moves for five minutes, then rests between short stirs'],
-      long: 'Nightglow started as an always on display for a Galaxy Z Fold. Android will not let an app replace the built-in one, so this is a very dim, mostly black screen shown over the lock screen, and it does use some battery. The web app runs the same scene code in your browser. It keeps the screen on while it is open, but it cannot appear by itself when a phone locks.',
-      shots: { dir: 'shots/nightglow/', of: ['lighthouse', 'night-cat', 'valley', 'maze-runner', 'snowy-night', 'thezen', 'zeet', 'dock-desktop'] },
+      long: 'CAK3D-AOD started as an always on display for a Galaxy Z Fold. Android will not let an app replace the built-in one, so this is a very dim, mostly black screen shown over the lock screen, and it does use some battery. The web app runs the same scene code in your browser. It keeps the screen on while it is open, but it cannot appear by itself when a phone locks.',
+      shots: { dir: 'shots/cak3d-aod/', of: ['lighthouse', 'night-cat', 'valley', 'maze-runner', 'snowy-night', 'thezen', 'zeet', 'dock-desktop'] },
       steps: [
-        { t: 'Android app', s: ['Tap <b>Download APK</b> and open the file. Allow installs from your browser if Android asks.', 'Open Nightglow, turn it on, and allow it to display over other apps.', 'Lock your phone. For a wallpaper, use the <b>Home screen</b> tab.'], n: 'Needs Android 12 or newer.' },
+        { t: 'Android app', s: ['Tap <b>Download APK</b> and open the file. Allow installs from your browser if Android asks.', 'Open CAK3D-AOD, turn it on, and allow it to display over other apps.', 'Lock your phone. For a wallpaper, use the <b>Home screen</b> tab.'], n: 'Needs Android 12 or newer.' },
         { t: 'Web app on your home screen', s: ['Tap <b>Open web app</b>.', '<b>iPhone or iPad:</b> in Safari, tap Share, then Add to Home Screen.', '<b>Android:</b> tap Scenes and settings, Install, or use Add to Home screen in the browser menu.', '<b>Computer:</b> use the install icon in the Chrome or Edge address bar.'], n: 'Works without a connection once added.' }],
-      links: [{ t: 'Download APK', u: R + 'CAK3D-AOD/releases/latest', go: 1, apk: 1 }, { t: 'Open web app', u: 'nightglow/', go: 1 }, { t: 'Source', u: R + 'CAK3D-AOD' }] },
+      links: [{ t: 'Download APK', u: R + 'CAK3D-AOD/releases/latest', go: 1, apk: 1 }, { t: 'Open web app', u: 'cak3d-aod/', go: 1 }, { t: 'Source', u: R + 'CAK3D-AOD' }] },
 
     { name: 'CAK3D360', k: 'FAMILY · LIVE MAP', pf: ['web', 'android'], th: { a: '#8f74ff', b: '#ff5c8a' }, motif: 'family',
       desc: 'A free, private family locator — live GPS, places with arrive and leave alerts, SOS, chat, and voice and video calls, on phones, tablets and PCs.',
@@ -314,7 +314,7 @@
     'The Corner Chronicle': 'paper', 'NeuroLab': 'pulse', 'Scanimal': 'pet', 'Pokédex': 'ball', 'ZeeT Chat': 'chat',
     'CYD Buddy': 'eyes', 'Sullivan Connect': 'wrench', 'CAK3D-Creations Shop': 'bag', 'Onstell': 'kvm', 'CAK3DBot': 'bot',
     'Inventory App': 'clipboard', 'Arachnotes': 'spider', 'Sullivan Connect App': 'team', 'CAK3Dhole': 'hole', 'theZen': 'zen',
-    'AlarmMEing': 'alarm', 'Nightglow': 'beacon', 'CAK3D360': 'family', 'CAK3D Build': 'iso',
+    'AlarmMEing': 'alarm', 'CAK3D-AOD': 'beacon', 'CAK3D360': 'family', 'CAK3D Build': 'iso',
   };
 
   // Stable URL slug for a build's own page (app.html?id=slug).

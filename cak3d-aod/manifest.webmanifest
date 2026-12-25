@@ -1,5 +1,5 @@
 {
-  "id": "./", "name": "Nightglow", "short_name": "Nightglow",
+  "id": "./", "name": "CAK3D-AOD", "short_name": "CAK3D-AOD",
   "description": "A glowing animated clock for any screen.",
   "start_url": "./", "scope": "./", "display": "fullscreen", "display_override": ["fullscreen", "standalone"],
   "background_color": "#000000", "theme_color": "#000000", "categories": ["lifestyle", "utilities"],
