@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(!/(\/|\.html)$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nightglow</title>
+<meta name="description" content="A glowing animated clock for any screen: scenes that follow the time, the seasons and your weather.">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nightglow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Animated clock"></canvas>
+<nav id="bar" aria-label="Display controls">
+  <button id="prev" aria-label="Previous scene">‹</button>
+  <button id="open" aria-expanded="false" aria-controls="sheet">Scenes and settings</button>
+  <button id="full" aria-label="Full screen">⛶</button>
+  <button id="next" aria-label="Next scene">›</button>
+</nav>
+<section id="sheet" role="dialog" aria-label="Scenes and settings" hidden>
+  <header>
+    <div id="tabs" role="tablist">
+      <button role="tab" data-t="scenes">Scenes</button><button role="tab" data-t="clock">Clock</button><button role="tab" data-t="weather">Weather</button><button role="tab" data-t="more">More</button><button role="tab" data-t="install">Install</button>
+    </div>
+    <button id="close" aria-label="Close">✕</button>
+  </header>
+  <div class="page" data-p="scenes"><label class="row"><span>Pick for me<small>Snow in December, otherwise a new scene each hour</small></span><input type="checkbox" id="auto"></label><div id="gallery"></div></div>
+  <div class="page" data-p="clock">
+    <label class="row"><span>Show the clock</span><input type="checkbox" data-k="showClock" data-d="true"></label>
+    <label class="row"><span>Clock style</span><select data-k="clock" data-l="clock"></select></label>
+    <label class="row"><span>Font</span><select data-k="font" data-l="font"></select></label>
+    <label class="row"><span>Clock color</span><select data-k="clockColor" data-l="theme"></select></label>
+    <label class="row"><span>Scene tint</span><select data-k="theme" data-l="theme"></select></label>
+    <label class="row"><span>Brightness</span><input type="range" min="40" max="160" step="5" data-k="sceneBright" data-d="100"></label>
+    <label class="row"><span>Date</span><input type="checkbox" data-k="showDate" data-d="true"></label>
+    <label class="row" id="batt"><span>Battery</span><input type="checkbox" data-k="showBattery" data-d="true"></label>
+    <label class="row col"><span>Note under the clock</span><textarea rows="2" maxlength="160" data-k="note" data-d=""></textarea></label>
+  </div>
+  <div class="page" data-p="weather">
+    <form id="cityform"><label class="row col"><span>Your city<small>Sent only to Open-Meteo, for the forecast</small></span><span class="pair"><input id="city" autocomplete="address-level2" placeholder="City name"><button>Set</button></span></label></form>
+    <p id="citymsg" role="status"></p>
+    <label class="row"><span>Show the weather</span><input type="checkbox" data-k="showWeather" data-d="true"></label>
+    <label class="row"><span>Over the scene</span><select data-k="overlay" data-l="overlay"></select></label>
+    <label class="row"><span>Amount</span><input type="range" min="30" max="200" step="10" data-k="wxAmount" data-d="100"></label>
+    <label class="row"><span>Size</span><input type="range" min="50" max="200" step="10" data-k="wxSize" data-d="100"></label>
+    <label class="row"><span>Speed</span><input type="range" min="30" max="200" step="10" data-k="wxSpeed" data-d="100"></label>
+    <label class="row"><span>Season</span><select data-k="season" data-l="season"></select></label>
+    <fieldset><legend>Follow real life</legend>
+      <label class="row"><span>Time of day</span><input type="checkbox" data-bit="1"></label>
+      <label class="row"><span>Seasons</span><input type="checkbox" data-bit="2"></label>
+      <label class="row"><span>Weather</span><input type="checkbox" data-bit="4"></label>
+    </fieldset>
+  </div>
+  <div class="page" data-p="more">
+    <p class="hint">Pictures and videos stay on this device.</p>
+    <div class="row" data-file="photo"><span>Your photo<small>For My photo and the two desktops</small></span><span class="pair"><label class="btn">Choose<input type="file" accept="image/*"></label><button class="rm">Remove</button></span></div>
+    <div class="row" data-file="sticker"><span>Sticker<small>A small picture on any scene</small></span><span class="pair"><label class="btn">Choose<input type="file" accept="image/*"></label><button class="rm">Remove</button></span></div>
+    <div class="row" data-file="video"><span>Your video<small>For My video, up to 200 MB</small></span><span class="pair"><label class="btn">Choose<input type="file" accept="video/*"></label><button class="rm">Remove</button></span></div>
+    <p id="filemsg" role="status"></p>
+    <label class="row"><span>Keep moving for</span><select data-k="moveFor" data-d="5"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="60">1 hour</option><option value="0">Always</option></select></label>
+    <label class="row"><span>After that</span><select data-k="after" data-d="0"><option value="0">Stir every 5 minutes</option><option value="1">Stir every minute</option><option value="2">Stay still</option></select></label>
+    <label class="row"><span>Keep the screen on<small id="wakemsg"></small></span><input type="checkbox" data-k="awake" data-d="true"></label>
+  </div>
+  <div class="page" data-p="install">
+    <h2>Add it to your home screen</h2>
+    <p id="how"></p>
+    <button id="install" class="big" hidden>Install Nightglow</button>
+    <p class="hint">Once it's added, it opens full screen and works without a connection. Weather needs one.</p>
+    <h2>On Android, get the full app</h2>
+    <p>Only the Android app can come up by itself when the screen locks, or be your live wallpaper. It also adds talking faces, notification lanterns, shortcuts, and parts you can drag around.</p>
+    <a class="big" href="https://github.com/real-CAK3D/CAK3D-AOD/releases/latest">Get the Android app</a>
+  </div>
+</section>
+<p id="oops" role="alert" hidden></p>
+<script type="module" src="ui.js"></script>
+</body>
+</html>
