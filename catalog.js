@@ -31,7 +31,7 @@
 
   const CATMAP = {
     'Flocked Up': 'rf', 'Flying Flocks': 'rf', 'What the Flock!': 'rf', 'MaurCAK3D': 'rf', 'wtBLEep': 'rf', 'Spac3-Gh0st': 'rf', 'Hu-Motian': 'rf', 'CAK3Dvision': 'rf', 'CAK3Dmap': 'rf',
-    'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools', 'Arachnotes': 'tools', 'AlarmMEing': 'tools', 'CAK3D-AOD': 'tools', 'CAK3D360': 'tools',
+    'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools', 'Arachnotes': 'tools', 'AlarmMEing': 'tools', 'CAK3D-AOD': 'tools', 'FoldDesk': 'tools', 'CAK3D360': 'tools',
     'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play', 'ZeeT Chat': 'play',
     'Foldman': 'media', 'Classipod': 'media', 'NostalgiaVue': 'media', 'The Corner Chronicle': 'media',
     'Platform of Things': 'world', 'CAK3Dhole': 'world', 'theZen': 'world', 'Tiny Truck': 'world', '3D PC': 'world', 'NeuroLab': 'world', 'CAK3D Build': 'world',
@@ -246,6 +246,16 @@
       feats: ['<b>Two-week rotation</b> counted from a fixed date, so it never drifts at New Year', '<b>Swap this week or skip days</b> for holidays and changed plans', '<b>Calendar alarms</b> before events from any calendar synced to the phone', '<b>Two-week preview</b> of exactly what will ring each day, plus a home-screen widget', '<b>Your phone\'s own sounds</b>, five built-in ones or your own audio files', '<b>Back up and import</b> the whole schedule as one file'],
       long: 'AlarmMEing is for weeks that do not all look the same. It is a real alarm clock — exact alarms that show over the lock screen, with a gentle volume ramp, snooze and auto-stop — built around a two-week rotation instead of a single repeating one. The look comes from Alice\'s Adventures in Wonderland: looking-glass panels, drifting pocket watches, tumbling cards and a grin that sometimes appears. Needs Android 8 or newer.',
       links: [{ t: 'Download APK', u: R + 'AlarmMEing/releases/latest', go: 1, apk: 1 }, { t: 'Source', u: R + 'AlarmMEing' }] },
+
+    { name: 'FoldDesk', k: 'PHONE + PC · REMOTE', pf: ['android', 'windows'], th: { a: '#4f8fee', b: '#f2a33a' }, motif: 'computer', wip: true,
+      desc: 'One app that links a Galaxy Z Fold and a Windows PC. Open the PC from the phone, or the phone from the PC.',
+      use: 'Install it on both devices and link them once. After that, My PC opens the computer from the phone, and My Phone opens the phone from the computer.',
+      feats: ['<b>My PC</b> — see and control the computer from the phone', '<b>My Phone</b> — open the phone on the computer after tapping Share my phone', '<b>Big, plain buttons</b>, laid out for the cover screen and the inner screen', '<b>Messenger and Facebook</b> one click away on the PC', '<b>Works at home or away</b>, with a password on the PC and an approval on the phone'],
+      long: 'FoldDesk is a simpler take on RustDesk, the open-source remote desktop app, and uses its public servers to help the two devices find each other. This is an early test build. It is a modified version, licensed AGPL-3.0, and is not made or endorsed by the RustDesk team.',
+      steps: [
+        { t: 'On the PC', s: ['Click <b>Download for Windows</b> and open the file.', 'If Windows warns about an unknown publisher, choose <b>More info</b>, then <b>Run anyway</b>. The installer is not signed.', 'Open FoldDesk and leave it on screen. You will need its ID and password.'], n: 'Needs 64-bit Windows.' },
+        { t: 'On the phone', s: ['Tap <b>Download for Android</b> and open the file. Allow installs from your browser if Android asks.', 'Open FoldDesk, tap <b>My PC</b>, and type the ID and password from the PC.', 'To open the phone from the PC, tap <b>Share my phone</b> and approve it. Then click <b>My Phone</b> on the PC and type the ID from the phone.', 'To control the phone as well as see it, open <b>Share screen</b> and turn on <b>Input Control</b>.'], n: 'Android asks you to approve screen sharing each time you start it.' }],
+      links: [{ t: 'Download for Android', u: R + 'FoldDesk/releases/latest', go: 1, apk: 1 }, { t: 'Download for Windows', u: R + 'FoldDesk/releases/latest/download/FoldDesk-Windows-install.exe', go: 1 }, { t: 'Source', u: R + 'FoldDesk' }] },
 
     { name: 'CAK3D-AOD', k: 'ALWAYS ON DISPLAY · LIVE WALLPAPER', pf: ['android', 'web'], th: { a: '#e07fa8', b: '#ffc98f' }, motif: 'beacon',
       desc: 'An animated clock for a dark screen — a lighthouse, a cat that watches your finger, tiny arcade games and a valley that keeps real time, all drawn on black.',
