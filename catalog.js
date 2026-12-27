@@ -32,7 +32,7 @@
   const CATMAP = {
     'Flocked Up': 'rf', 'Flying Flocks': 'rf', 'What the Flock!': 'rf', 'MaurCAK3D': 'rf', 'wtBLEep': 'rf', 'Spac3-Gh0st': 'rf', 'Hu-Motian': 'rf', 'CAK3Dvision': 'rf', 'CAK3Dmap': 'rf',
     'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools', 'Arachnotes': 'tools', 'AlarmMEing': 'tools', 'CAK3D-AOD': 'tools', 'FoldDesk': 'tools', 'CAK3D360': 'tools',
-    'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play', 'ZeeT Chat': 'play',
+    'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play', 'ZeeT Chat': 'play', 'Frosted Triggers': 'play',
     'Foldman': 'media', 'Classipod': 'media', 'NostalgiaVue': 'media', 'The Corner Chronicle': 'media',
     'Platform of Things': 'world', 'CAK3Dhole': 'world', 'theZen': 'world', 'Tiny Truck': 'world', '3D PC': 'world', 'NeuroLab': 'world', 'CAK3D Build': 'world',
     'CAK3D-Creations Shop': 'tools', 'Onstell': 'tools', 'CAK3DBot': 'tools', 'Inventory App': 'tools',
@@ -246,6 +246,17 @@
       feats: ['<b>Two-week rotation</b> counted from a fixed date, so it never drifts at New Year', '<b>Swap this week or skip days</b> for holidays and changed plans', '<b>Calendar alarms</b> before events from any calendar synced to the phone', '<b>Two-week preview</b> of exactly what will ring each day, plus a home-screen widget', '<b>Your phone\'s own sounds</b>, five built-in ones or your own audio files', '<b>Back up and import</b> the whole schedule as one file'],
       long: 'AlarmMEing is for weeks that do not all look the same. It is a real alarm clock — exact alarms that show over the lock screen, with a gentle volume ramp, snooze and auto-stop — built around a two-week rotation instead of a single repeating one. The look comes from Alice\'s Adventures in Wonderland: looking-glass panels, drifting pocket watches, tumbling cards and a grin that sometimes appears. Needs Android 8 or newer.',
       links: [{ t: 'Download APK', u: R + 'AlarmMEing/releases/latest', go: 1, apk: 1 }, { t: 'Source', u: R + 'AlarmMEing' }] },
+
+    { name: 'Frosted Triggers', k: 'AR · LASER TAG', pf: ['web', 'android'], th: { a: '#7fb4d8', b: '#ff6a13' }, motif: 'threat', wip: true,
+      desc: 'Laser tag through your phone camera. Host a match, share the code, and your real yard or living room becomes the map.',
+      use: 'Open it in the phone browser, nothing to install. One person hosts, the others scan the code. On your own, practice against drones.',
+      feats: ['<b>Solo, teams, hold the zone or last one standing</b>, for up to 8 players', '<b>Drop in from the sky</b> through the clouds to the spot where you are standing', '<b>Realistic weapons</b> with recoil, scarce ammo, weight limits and five attachments', '<b>Grenades, flashbangs, smoke and molotovs</b> you aim with an arc, blocked by the walls you mark', '<b>Crates and supply drops</b>, a live map in four looks over your real streets, and a map maker', '<b>Team radio and pings</b>, kill cam, spectating, reviving and a world leaderboard'],
+      long: 'Every phone finds the other players with its own camera, and the host\'s phone is the referee. Pictures used to find players stay on the phone. If the kill cam is on, small pictures go only to players in your match, and nothing is saved. Android phones with Google Play Services for AR get full tracking; iPhones and others use a simpler mode. This is an early version that still needs testing on many real phones. Play in an open space away from roads.',
+      shots: { dir: 'shots/frosted-triggers/', of: ['home', 'whiteout', 'landing', 'dust-bowl', 'night-shift', 'night-town', 'fallout'] },
+      steps: [
+        { t: 'Start a match', s: ['Tap <b>Play now</b> on each phone and allow the camera and motion.', 'One person taps <b>Host a match</b>. Everyone else scans the code or types it in.', 'Stand still for the drop. It ends for everyone at the same moment.'], n: 'If phones will not connect, use the same Wi-Fi or a hotspot.' },
+        { t: 'Keep it on your home screen', s: ['<b>iPhone or iPad:</b> in Safari, tap Share, then Add to Home Screen.', '<b>Android:</b> tap Install on the game\'s first page, or Add to Home screen in the browser menu.'] }],
+      links: [{ t: 'Play now', u: 'https://frostedtriggers.vercel.app', go: 1 }, { t: 'Release', u: R + 'FrostedTriggers/releases/latest' }, { t: 'Source', u: R + 'FrostedTriggers' }] },
 
     { name: 'FoldDesk', k: 'PHONE + PC · REMOTE', pf: ['android', 'windows'], th: { a: '#4f8fee', b: '#f2a33a' }, motif: 'computer', wip: true,
       desc: 'One app that links a Galaxy Z Fold and a Windows PC. Open the PC from the phone, or the phone from the PC.',
