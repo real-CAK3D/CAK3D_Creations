@@ -34,7 +34,7 @@
     'Shelf & Stock': 'tools', 'Home Inventory': 'tools', 'MapPI3': 'tools', 'TorqueClock': 'tools', 'GTA-Watch': 'tools', 'Cell-u-Lure': 'tools', 'Arachnotes': 'tools', 'AlarmMEing': 'tools', 'CAK3D-AOD': 'tools', 'FoldDesk': 'tools', 'CAK3D360': 'tools',
     'Scanimal': 'play', 'Pokédex': 'play', 'CYD Buddy': 'play', 'ZeeT Chat': 'play', 'Frosted Triggers': 'play',
     'Foldman': 'media', 'Classipod': 'media', 'NostalgiaVue': 'media', 'The Corner Chronicle': 'media',
-    'Platform of Things': 'world', 'CAK3Dhole': 'world', 'theZen': 'world', 'Tiny Truck': 'world', '3D PC': 'world', 'NeuroLab': 'world', 'CAK3D Build': 'world',
+    'Platform of Things': 'world', 'CAK3Dhole': 'world', 'theZen': 'world', 'Tiny Truck': 'world', '3D PC': 'world', 'NeuroLab': 'world', 'CAK3D Build': 'world', 'CAK3D Portal': 'world',
     'CAK3D-Creations Shop': 'tools', 'Onstell': 'tools', 'CAK3DBot': 'tools', 'Inventory App': 'tools',
     'Sullivan Connect': 'tools', 'Sullivan Connect App': 'tools',
   };
@@ -246,6 +246,17 @@
       feats: ['<b>Two-week rotation</b> counted from a fixed date, so it never drifts at New Year', '<b>Swap this week or skip days</b> for holidays and changed plans', '<b>Calendar alarms</b> before events from any calendar synced to the phone', '<b>Two-week preview</b> of exactly what will ring each day, plus a home-screen widget', '<b>Your phone\'s own sounds</b>, five built-in ones or your own audio files', '<b>Back up and import</b> the whole schedule as one file'],
       long: 'AlarmMEing is for weeks that do not all look the same. It is a real alarm clock — exact alarms that show over the lock screen, with a gentle volume ramp, snooze and auto-stop — built around a two-week rotation instead of a single repeating one. The look comes from Alice\'s Adventures in Wonderland: looking-glass panels, drifting pocket watches, tumbling cards and a grin that sometimes appears. Needs Android 8 or newer.',
       links: [{ t: 'Download APK', u: R + 'AlarmMEing/releases/latest', go: 1, apk: 1 }, { t: 'Source', u: R + 'AlarmMEing' }] },
+
+    { name: 'CAK3D Portal', k: 'AR · WALK-THROUGH DOORWAY', pf: ['web', 'android'], th: { a: '#ffb765', b: '#8f74ff' }, motif: 'blackhole',
+      desc: 'Put a doorway on your floor, walk through it, and stand inside a solar system made of notes.',
+      use: 'On an Android phone, point at the floor, tap to place the door, and step through. On anything else, walk through it on the screen.',
+      feats: ['<b>A door you really walk through</b> — see the other side from any angle, and your own room when you look back', '<b>Notes as a solar system</b> — folders are suns and planets, notes are moons and stars, all around a black hole', '<b>Handle it</b> — drag to turn it, pinch to resize it, hold Grab to carry it with the phone', '<b>Take it out</b> through the door as a small model in your real room', '<b>Tap anything</b> to read it and see what it links to, or bring it to arm\'s length', '<b>Bring your own notes</b> — run it on your own computer with any folder of Markdown files'],
+      long: 'The version here shows a made-up sample. To use your own notes you run the portal yourself, and they stay on your computer. The walk-around version needs Chrome on an Android phone with Google Play Services for AR. iPhones and computers get the on-screen version. Once you step through you cannot see your real room, so clear the floor, move slowly, and hold the Room button to look.',
+      shots: { dir: 'shots/cak3d-portal/', of: ['door', 'opening', 'inside', 'note', 'small-model', 'in-the-room'] },
+      steps: [
+        { t: 'Walk through it', s: ['Clear some floor, then tap <b>Open the portal</b> in Chrome on Android.', 'Tap <b>Put it in my room</b> and allow the camera and AR.', 'Point at the floor about 5 feet away, move the phone slowly, and tap when the ring appears.', 'Walk through the door.'], n: 'On a computer or iPhone, choose Try it on this screen.' },
+        { t: 'Use your own notes', s: ['Get the code from <b>Source</b> and follow its README.', 'Your notes are only read, never changed or uploaded.'], n: 'For people comfortable running a small program on their computer.' }],
+      links: [{ t: 'Open the portal', u: 'cak3d-portal/', go: 1 }, { t: 'Source', u: R + 'Cak3dPortal' }] },
 
     { name: 'Frosted Triggers', k: 'AR · LASER TAG', pf: ['web', 'android'], th: { a: '#7fb4d8', b: '#ff6a13' }, motif: 'threat', wip: true,
       desc: 'Laser tag through your phone camera. Host a match, share the code, and your real yard or living room becomes the map.',
