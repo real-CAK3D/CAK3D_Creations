@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#07090d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 30V13a9 9 0 0118 0v17z' fill='%2307090d' stroke='%23ffb765' stroke-width='3'/%3E%3C/svg%3E">
 <title>CAK3D Portal</title>
-  <script type="module" crossorigin src="./assets/index-BCzSXCt6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DeNCJPt6.css">
+  <script type="module" crossorigin src="./assets/index-TzcVwCtO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BcQa_tou.css">
 </head>
 <body>
 <canvas id="room"></canvas>
@@ -15,7 +15,8 @@
 <div id="ui" data-mode="home">
   <section id="home">
     <h1>CAK3D Portal</h1>
-    <p id="about">Put a doorway on your floor and walk through it into space.</p>
+    <p id="about">Put a doorway on your floor and walk through it. Pick where it leads.</p>
+    <div id="worlds" role="group" aria-label="Where the door leads"></div>
     <p id="which">Loading the vault…</p>
     <button id="ar" class="main" disabled>Checking this phone…</button>
     <button id="screen" disabled>Try it on this screen</button>
@@ -23,7 +24,8 @@
   </section>
   <div id="tags" aria-hidden="true"></div>
   <p id="hint" role="status"></p>
-  <nav id="top"><button id="leave">Leave</button><button id="move">Move door</button></nav>
+  <nav id="top"><button id="leave">Leave</button><span><button id="doors">Doors</button><button id="set">Settings</button></span></nav>
+  <aside id="sheet" hidden><button id="done" aria-label="Close">×</button><h2></h2><div id="rows"></div></aside>
   <aside id="card" hidden>
     <button id="shut" aria-label="Close">×</button>
     <h2></h2>
@@ -33,6 +35,8 @@
   </aside>
   <nav id="bar">
     <button id="walk">Walk</button>
+    <button id="act"></button>
+    <button id="more"></button>
     <button id="grab">Grab</button>
     <button id="size">Shrink</button>
     <button id="out">Take out</button>
